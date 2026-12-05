@@ -42,6 +42,18 @@ export function approxAgeFromCategory(categoryId, ageCategories) {
   return c.ageMin;
 }
 
+/** Value for the "age in years" field when the coach picks a group. Ranges use the upper edge; seniors have no single number. Does not change format/age-boundary logic. */
+export function yearsFieldFromCategory(categoryId, ageCategories) {
+  const c = (ageCategories.categories || []).find((x) => x.id === categoryId);
+  if (!c) {
+    const nums = String(categoryId || '').match(/\d+/g);
+    return nums ? Number(nums[nums.length - 1]) : null;
+  }
+  if (c.id === 'senior' || Number(c.ageMax) >= 50) return null;
+  if (c.ageMin === c.ageMax) return c.ageMin;
+  return c.ageMax;
+}
+
 /** Selectable age chips for wizard (excludes grouping-only bands). */
 export function selectableAgeCategories(ageCategories) {
   return (ageCategories.categories || []).filter((c) => c.selectableForFormat !== false && c.id !== 'U11-U12' && c.id !== 'U13-U14');

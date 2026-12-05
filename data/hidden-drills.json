@@ -249,7 +249,23 @@
     "drill-u11-pcb-p2-7v7-press-cover-balance-to-mini-goals",
     "drill-u11-pcb-t1-4v3-on-two-pitches-press-cover-balance",
     "drill-u11-pcb-t2-6v6-plus-2-three-gates-each-end",
-    "drill-u11-pcb-t3-6v6-plus-2gk-defend-in-threes"
+    "drill-u11-pcb-t3-6v6-plus-2gk-defend-in-threes",
+    "drill-u13-fkd-prac-5v5-plus-gk-wall-and-markers",
+    "drill-u17-pen-prac-5v5-plus-gk-earn-a-penalty",
+    "drill-u13-ca-main-8v8-plus-2gk-corners-from-the-game",
+    "drill-u13-ca-fg-11v11-every-corner-counts",
+    "drill-u13-tda-fg-11v11-counter-in-ten-seconds",
+    "drill-u15-dcssg-main-9v9-plus-2gk-thirds-and-eight-seconds",
+    "drill-u17-lb-act-5v5-plus-gk-stay-in-the-block",
+    "drill-u17-lb-fg-11v11-defend-deep-then-break",
+    "drill-u11-gkd-p1-2v2-plus-1-and-2gk-roll-and-throw",
+    "drill-u11-gkd-t1-3v3-plus-gk-save-and-find-the-zone",
+    "drill-u11-gkd-t3-6v6-plus-2gk-short-or-long",
+    "drill-u11-gkd-p4-6v6-plus-2gk-the-goalkeepers-assist",
+    "drill-u11-trr-t2-5v2-rondo-win-it-and-score-in-a-mini-goal",
+    "drill-u11-trr-t3-3v3-plus-1-rondo-win-it-then-keep-it",
+    "drill-u11-trr-p3-6v6-plus-2-keep-it-then-break-to-the-end-zone",
+    "drill-u11-trr-p4-6v6-plus-2gk-score-within-six-seconds-of-a-regain"
   ],
   "shownOnlyMeta": {
     "source": "/workspace/soccer-trainer/docs/hebrew-clear-b1d-review.md#רשימת-סטטוס-לגרסה-v2.6",
@@ -908,6 +924,15 @@
       "reason": "v2.19: hidden, not rewritten. lint:counts blocking: essence «1 נגד 1» / «1v1» ≠ organisation/diagram 7v7.",
       "date": "2026-12-05",
       "release": "v2.19",
+      "gate": "lint:counts"
+    },
+    {
+      "id": "drill-u14-dl-act-5v5-plus-gk-step-up-together",
+      "replacedBy": null,
+      "onHidden": "hide",
+      "reason": "v2.21: hidden, not rewritten. lint:counts blocking: name «1 מול 5» / «a back four plus one against five attackers» ≠ organisation/diagram 5v5+GK (two stations).",
+      "date": "2026-12-05",
+      "release": "v2.21",
       "gate": "lint:counts"
     }
   ],

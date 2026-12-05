@@ -7,7 +7,7 @@ import { mergeRequest, stripDefaultBirthYear, detectedHasObjective, explicitFrom
 import { normalizeMoment, topicLabel } from './topic.js';
 import { taxonomyLabel, CAT_TO_MOMENT } from './taxonomy.js';
 import { formatTimelineLine } from './timeline.js';
-import { parseAgeYearsPhrase, formatAgeLabel, selectableAgeCategories, ballSizeForRequest, approxAgeFromCategory, allowedGameSizes, defaultGameSize, resolveYouthSsg } from './ages.js';
+import { parseAgeYearsPhrase, formatAgeLabel, selectableAgeCategories, ballSizeForRequest, approxAgeFromCategory, yearsFieldFromCategory, allowedGameSizes, defaultGameSize, resolveYouthSsg } from './ages.js';
 import { validateSession } from './validator.js';
 import { renderDiagram, lookupDiagramSpec } from './diagram.js';
 import { renderDiagramPhases212, wrapDiagramHost212, bindDiagramPhaseTabs, setDiagramPhasesOverlay } from './diagram-phases.js';
@@ -565,7 +565,7 @@ function renderHome() {
       }).join('')}
     </div>
     <label class="inline-input">${t('home.ageYears')}
-      <input type="number" inputmode="numeric" min="6" max="45" data-testid="home-age-years" value="${state.homeAgeYears ?? ''}" placeholder="12">
+      <input type="number" inputmode="numeric" min="6" max="45" data-testid="home-age-years" value="${state.homeAgeYears ?? yearsFieldFromCategory(curAge, state.data.ages) ?? ''}">
     </label>
   </section>
   <section class="q-card" data-testid="q-duration">
@@ -1020,13 +1020,14 @@ function bind() {
       runGenerate(partial, parsed);
       return;
     }
-    if (id?.startsWith('age-') || id?.startsWith('home-age-')) {
+    if ((id?.startsWith('age-') || id?.startsWith('home-age-')) && id !== 'home-age-years') {
       const val = tEl.getAttribute('data-value');
+      const years = yearsFieldFromCategory(val, state.data.ages);
       state.request = { ...(state.request||state.data.defaults), ageCategory: val, ageGroup: val };
-      state.request.ageYears = approxAgeFromCategory(val, state.data.ages);
+      state.request.ageYears = years ?? approxAgeFromCategory(val, state.data.ages);
       delete state.request.birthYear;
       delete state.request.gameSizeExplicit;
-      state.homeAgeYears = null;
+      state.homeAgeYears = years;
       state.chipSources = { ...(state.chipSources || {}), ageCategory: 'selected', ageGroup: 'selected' };
       if (state.chipSources) delete state.chipSources.gameSize;
       syncGameShape();
