@@ -41,6 +41,7 @@ h2 { font-size: 1.5rem; font-weight: 700; margin: 0 0 var(--space-3); }
 h3 { font-size: 1.125rem; font-weight: 700; margin: 0 0 var(--space-2); }
 .sub { color: var(--color-text-secondary); margin: 0 0 var(--space-4); }
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); margin-bottom: var(--space-4); flex-wrap: wrap; max-width: 100%; }
+.app-version { font-size: 0.7rem; opacity: 0.65; font-weight: 500; margin-inline-start: auto; white-space: nowrap; }
 .btn {
   min-height: var(--touch); padding: 12px 16px; border-radius: var(--radius);
   border: 2px solid var(--color-border); background: var(--color-surface); color: var(--color-text);

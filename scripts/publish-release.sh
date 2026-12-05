@@ -43,6 +43,33 @@ REPO_DIR="${REPO_DIR:-/workspace/${REPO_NAME}-repo}"
 LEGACY_REPO_NAME="${LEGACY_REPO_NAME:-uefa-trainer}"
 LEGACY_REPO_DIR="${LEGACY_REPO_DIR:-/workspace/uefa-trainer-repo}"
 LEGACY_PAGES_URL="${LEGACY_PAGES_URL:-https://${OWNER}.github.io/${LEGACY_REPO_NAME}/}"
+
+# Local commit identity in the target repo (captain should not have to set this by hand).
+GIT_USER_NAME="${GIT_USER_NAME:-$(git config --global user.name 2>/dev/null || true)}"
+GIT_USER_EMAIL="${GIT_USER_EMAIL:-$(git config --global user.email 2>/dev/null || true)}"
+if [[ -z "${GIT_USER_NAME}" && -d "${REPO_DIR:-}/.git" ]]; then
+  GIT_USER_NAME="$(git -C "$REPO_DIR" config --local user.name 2>/dev/null || true)"
+fi
+if [[ -z "${GIT_USER_EMAIL}" && -d "${REPO_DIR:-}/.git" ]]; then
+  GIT_USER_EMAIL="$(git -C "$REPO_DIR" config --local user.email 2>/dev/null || true)"
+fi
+set_repo_identity() {
+  local dir="$1"
+  [[ -d "$dir/.git" ]] || return 0
+  if [[ -z "$GIT_USER_NAME" ]]; then
+    GIT_USER_NAME="$(git -C "$dir" config --local user.name 2>/dev/null || true)"
+  fi
+  if [[ -z "$GIT_USER_EMAIL" ]]; then
+    GIT_USER_EMAIL="$(git -C "$dir" config --local user.email 2>/dev/null || true)"
+  fi
+  if [[ -n "$GIT_USER_NAME" ]]; then git -C "$dir" config --local user.name "$GIT_USER_NAME"; fi
+  if [[ -n "$GIT_USER_EMAIL" ]]; then git -C "$dir" config --local user.email "$GIT_USER_EMAIL"; fi
+  if [[ -z "$GIT_USER_NAME" || -z "$GIT_USER_EMAIL" ]]; then
+    echo "git user.name/email still unset for $dir; set GIT_USER_NAME and GIT_USER_EMAIL." >&2
+    return 1
+  fi
+  echo "git identity in $dir: $GIT_USER_NAME <$GIT_USER_EMAIL>"
+}
 FILE_LIST="${FILE_LIST:-/workspace/team-handoff/${VERSION}-github-files.txt}"
 MAX_BYTES=$((50 * 1024 * 1024))
 SOFT_REPO_LIMIT=$((100 * 1024 * 1024))
@@ -80,12 +107,14 @@ step "clone or use REPO_DIR=${REPO_DIR}"
 step "copy $SRC (filtered) + releases/${VERSION} into the repo"
 step "copy releases/${VERSION}/web/ → ${REPO_DIR}/docs/"
 step "update README.md with ${PAGES_URL}"
+step "set git user.name / user.email locally in ${REPO_DIR} (GIT_USER_NAME/GIT_USER_EMAIL, else global git config, else the repo's existing identity)"
 step "commit ${VERSION}, push origin main"
 step "enable GitHub Pages from main /docs"
 step "wait for Pages build, site ${PAGES_URL}"
 
 if [[ "$DRY_RUN" -eq 1 ]]; then
   echo "DRY-RUN: no network, no git write, no gh. Default URL ${PAGES_URL}"
+  echo "DRY-RUN: would set git --local user.name=\"${GIT_USER_NAME:-<unset>}\" user.email=\"${GIT_USER_EMAIL:-<unset>}\" in ${REPO_DIR}"
   if [[ ! -d "$SRC/releases/$VERSION" ]]; then
     echo "NOTE: release folder not yet present: $SRC/releases/$VERSION"
   elif [[ ! -f "$SRC/releases/$VERSION/web/index.html" ]]; then
@@ -343,6 +372,7 @@ if (( REPO_SIZE > SOFT_REPO_LIMIT )); then
 fi
 
 cd "$REPO_DIR"
+set_repo_identity "$REPO_DIR"
 # Use the already-logged-in gh CLI for git push (repo-local only).
 git config --local --unset-all credential.helper || true
 git config --local --add credential.helper '!gh auth git-credential'

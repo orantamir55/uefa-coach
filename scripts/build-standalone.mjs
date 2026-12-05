@@ -43,6 +43,7 @@ const JS_ORDER = [
   'js/render-v2.js',
   'js/load.js',
   'js/pwa-auto-update.js',
+  'js/app-version.js',
   'js/app.js',
 ];
 
@@ -64,6 +65,7 @@ const DATA_KEYS = {
   'diagram-phases.json': 'diagramPhases',
   'diagram-coord-overrides.json': 'diagramCoordOverrides',
   'drill-part-tags.json': 'partTags',
+  'app-version.json': 'appVersion',
 };
 
 function stripModuleSyntax(src, file) {
@@ -111,6 +113,8 @@ for (const [file, key] of Object.entries(DATA_KEYS)) {
 if (inlineData.ages && inlineData.ifaAgeGroups) {
   inlineData.ages = { ...inlineData.ages, ifaAgeGroups: inlineData.ifaAgeGroups };
 }
+const appVersionId = process.env.STANDALONE_VERSION || inlineData.appVersion?.version || '';
+if (appVersionId) inlineData.appVersion = { version: appVersionId };
 
 const i18n = {
   he: JSON.parse(readFileSync(join(root, 'i18n/he.json'), 'utf8')),
@@ -143,6 +147,7 @@ ${css}
 <body>
   <div id="app" class="app" data-testid="app-root"></div>
   <script>
+window.__APP_VERSION__ = ${safeJson(appVersionId)};
 window.__INLINE_DATA__ = ${safeJson(inlineData)};
 window.__I18N__ = ${safeJson(i18n)};
 ${bundled}

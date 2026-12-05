@@ -14,6 +14,7 @@ import { renderDiagramPhases212, wrapDiagramHost212, bindDiagramPhaseTabs, setDi
 import { wrapDiagramFs213, bindDiagramFullscreen } from './diagram-fs.js';
 import { setDiagramCoordOverrides } from './diagram-coord-overrides.js';
 import { attachPwaRegistration } from './pwa-auto-update.js';
+import { versionBadgeHtml } from './app-version.js';
 import { saveLastPlan, loadLastPlan } from './last-plan.js';
 import { rebalanceV2, attachV2Doc, ptpHeadingLine } from './generator-v2.js';
 import { renderV2Plan, makeV2Face, v2ItemAsDrill, blockLabel, renderV2TopicNotice, bidiIsolateHtml, interpretationLine, renderEssence } from './render-v2.js';
@@ -535,7 +536,7 @@ function renderHome() {
   const curAge = r.ageCategory || state.data.defaults.ageCategory;
   const custom = ![45, 60, 75, 90].includes(dur);
   return `
-  <div class="topbar no-print">${langToggle()}<span class="muted" data-testid="offline-local-home">${t('offline.local')}</span></div>
+  <div class="topbar no-print">${langToggle()}<span class="muted" data-testid="offline-local-home">${t('offline.local')}</span>${versionBadgeHtml()}</div>
   <h1 data-testid="home-headline">${t('home.headline')}</h1>
   <p class="sub">${t('home.sub')}</p>
   <section class="q-card" data-testid="q-topic">
@@ -691,6 +692,7 @@ function renderPlan() {
   return `
   <div class="topbar no-print">${langToggle()}
     <button class="btn" data-testid="depth-toggle" type="button">${depth==='brief'?t('depth.full'):t('depth.brief')}</button>
+    ${versionBadgeHtml()}
   </div>
   <h1 data-testid="plan-title">${t('plan.title')}</h1>
   ${s.v2 ? `<p class="banner" data-testid="time-total"><strong>${t('time.total')}:</strong> ${s.v2.time?.totalCheck ?? ''} / ${state.request.durationMin} ${getLang()==='he'?'דק׳':'min'}</p>` : ''}
@@ -745,6 +747,7 @@ function renderField() {
     <div class="topbar">
       <button class="btn" data-testid="field-exit-btn" type="button">${t('field.exit')}</button>
       ${langToggle()}
+      ${versionBadgeHtml()}
     </div>
     ${confirm ? `<div class="banner warn field-end-confirm" data-testid="field-end-confirm">
       <p>${t('field.endConfirm')}</p>

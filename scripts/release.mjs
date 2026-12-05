@@ -40,7 +40,8 @@ for (const [name, script] of [['lint:counts', 'scripts/lint-counts.mjs'], ['lint
 
 mkdirSync(dir, { recursive: true });
 const out = join(dir, 'standalone.html');
-execFileSync(process.execPath, [join(root, 'scripts/build-standalone.mjs')], { cwd: root, env: { ...process.env, STANDALONE_OUT: out }, stdio: 'inherit' });
+writeFileSync(join(root, 'data/app-version.json'), JSON.stringify({ version }, null, 2) + '\n');
+execFileSync(process.execPath, [join(root, 'scripts/build-standalone.mjs')], { cwd: root, env: { ...process.env, STANDALONE_OUT: out, STANDALONE_VERSION: version }, stdio: 'inherit' });
 const buf = readFileSync(out);
 const sha = createHash('sha256').update(buf).digest('hex');
 const built = statSync(out).mtime;
