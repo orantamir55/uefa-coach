@@ -80,7 +80,7 @@ describe('v5 — ball size follows age in every coach-facing string', () => {
         if (age.ball === 5) {
           assert.ok(!/כדור\s*#?\s*4/.test(text) && !/\bsize\s*4\b/i.test(text), `${age.ageCategory} seed ${seed} leaked size 4: ${text.match(/.{0,30}(?:כדור\s*#?\s*4|size\s*4).{0,30}/i)}`);
         } else {
-          assert.ok(!/כדור\s*#?\s*5/.test(text) && !/\bsize\s*5\b/i.test(text), `${age.ageCategory} seed ${seed} leaked size 5: ${text.match(/.{0,30}(?:כדור\s*#?\s*5|size\s*5).{0,30}/i)}`);
+          assert.ok(!/כדור\s*#?\s*5(?!\s*(?:v|נגד))/.test(text) && !/\bsize\s*5\b/i.test(text), `${age.ageCategory} seed ${seed} leaked size 5: ${text.match(/.{0,30}(?:כדור\s*#?\s*5|size\s*5).{0,30}/i)}`);
         }
         const fewerTo = Math.max(6, age.players - 3);
         if (fewerTo < age.players) {
@@ -88,7 +88,7 @@ describe('v5 — ball size follows age in every coach-facing string', () => {
           next.validation = validateSession(next, next.request, data.rules, { principlesIds: new Set() });
           const after = visibleSessionText(next);
           if (age.ball === 5) assert.ok(!/כדור\s*#?\s*4/.test(after) && !/\bsize\s*4\b/i.test(after), `${age.ageCategory} seed ${seed} after fewer leaked size 4`);
-          else assert.ok(!/כדור\s*#?\s*5/.test(after) && !/\bsize\s*5\b/i.test(after), `${age.ageCategory} seed ${seed} after fewer leaked size 5`);
+          else assert.ok(!/כדור\s*#?\s*5(?!\s*(?:v|נגד))/.test(after) && !/\bsize\s*5\b/i.test(after), `${age.ageCategory} seed ${seed} after fewer leaked size 5`);
         }
       }
     }

@@ -222,7 +222,8 @@ export function generateHarshBank() {
     if (!rec) return;
     const [enAge, heAge] = ages[i % ages.length];
     // v2.23: batch 8 filled throw-ins for U13–U18 (these requests are U15/U13/U17/U14: plans)
-    const exp = gid === 'throw-ins' ? { sub: gid, plan: true } : { gap: gid };
+    // v2.25: batch 10 filled speed-repeated-sprint-with-ball (U17/U15) and md-minus-1 (U14/U13): plans on the topic
+    const exp = ['throw-ins', 'speed-repeated-sprint-with-ball', 'md-minus-1'].includes(gid) ? { sub: gid, plan: true } : { gap: gid };
     add(`gap-he-${gid}`, 'he', `אימון ${rec.label.he}, ${heAge}, 16 שחקנים`, exp);
     add(`gap-en-${gid}`, 'en', `${rec.label.en} session, ${enAge}, 16 players, 75 min`, { ...exp });
   });
