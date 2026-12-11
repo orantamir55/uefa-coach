@@ -725,18 +725,20 @@ export function topicOverlap(a, b) {
  * (mid block ↔ high press, defending ↔ attacking set piece, secure ↔ play forward on regain …) are never
  * used in its place, in any slot (a nearest topic must not invert what the coach asked for).
  */
-function allowFor(mode, main, sub, avoid = null) {
+function allowFor(mode, main, sub, avoid = null, youth = false) {
   let base;
   if (mode === 'strict') base = (d) => d.taxonomy?.mainCategory === main && d.taxonomy?.subCategory === sub;
   else if (mode === 'sub') base = (d, slot) => d.taxonomy?.mainCategory === main
-    && (d.taxonomy?.subCategory === sub || (MAIN_POOL_SLOTS.has(slot) && d.poolScope === 'mainCategory'));
+    && (d.taxonomy?.subCategory === sub
+      // v2.22 (professor): at U9–U12 a technique topic takes P1 only from its own topic, never from the shared technique pool
+      || (MAIN_POOL_SLOTS.has(slot) && d.poolScope === 'mainCategory' && !(youth && main === 'technique' && (slot === 'P1' || slot === 'activation'))));
   else base = (d) => d.taxonomy?.mainCategory === main; // parent pool
   if (!avoid) return base;
   return (d, slot) => base(d, slot) && !oppositeTopics(avoid, d.taxonomy?.subCategory);
 }
 
 function fits(library, slots, base, mode, main, sub, avoid = null, knobs = null) {
-  const ctx = { ...base, main, sub: mode === 'pool' ? null : sub, allow: knobs?.anyMain ? () => true : allowFor(mode, main, sub, avoid), maxAgeDist: knobs?.maxAgeDist ?? V2_MAX_AGE_DIST, relaxAlloc: !!knobs?.relaxAlloc, anyMain: !!knobs?.anyMain, rng: () => 0.5 };
+  const ctx = { ...base, main, sub: mode === 'pool' ? null : sub, allow: knobs?.anyMain ? () => true : allowFor(mode, main, sub, avoid, !!base.youth), maxAgeDist: knobs?.maxAgeDist ?? V2_MAX_AGE_DIST, relaxAlloc: !!knobs?.relaxAlloc, anyMain: !!knobs?.anyMain, rng: () => 0.5 };
   return pickDrills(library, slots, ctx);
 }
 

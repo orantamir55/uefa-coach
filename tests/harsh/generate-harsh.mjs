@@ -241,7 +241,8 @@ export function generateHarshBank() {
   ];
   // v2.4: professor batch 1 has pressure-cover-balance drills (U9–U12) → within V2_MAX_AGE_DIST (U14) it is a plan on
   // the topic with the honest «written for younger ages, adapted» note, no longer a gap; further away (U15) still a gap.
-  const NOW_CONTENT = new Set(['gap-nat-0']);
+  // v2.22: batch 7 has heading drills for U13+ (U15 is now a plan on heading)
+  const NOW_CONTENT = new Set(['gap-nat-0', 'gap-nat-11']);
   natural.forEach(([lang, text, gid], i) => add(`gap-nat-${i}`, lang, text, NOW_CONTENT.has(`gap-nat-${i}`) ? { sub: gid, plan: true } : { gap: gid }));
 
   return items.map((it) => {

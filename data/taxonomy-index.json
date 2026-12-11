@@ -321,6 +321,10 @@
       },
       "subIds": [
         "passing-and-receiving",
+        "passing",
+        "receiving-and-first-touch",
+        "running-with-the-ball",
+        "shielding-the-ball",
         "dribbling-and-1v1",
         "playing-with-back-to-goal",
         "ball-mastery",
@@ -2301,6 +2305,169 @@
         "ip-create-passing-options",
         "ip-support-angles",
         "ip-play-forward"
+      ]
+    },
+    {
+      "id": "passing",
+      "categoryId": "technique",
+      "label": {
+        "he": "מסירות",
+        "en": "Passing"
+      },
+      "definition": {
+        "he": "איכות המסירה בתוך משחק: בחירה (קצרה, ארוכה, דרך), דיוק, משקל ותזמון, עם זווית, תנועה ולחץ מדורג. המגע הראשון והקליטה בנושא נפרד.",
+        "en": "The quality of the pass inside a game: the choice (short, long, through), accuracy, weight and timing, with an angle, movement and graded pressure. The first touch and receiving are a separate topic."
+      },
+      "synonyms": {
+        "he": [
+          "מסירות",
+          "מסירה",
+          "אימון מסירות",
+          "איכות מסירה",
+          "מסירה קצרה",
+          "מסירה ארוכה",
+          "מסירת דרך",
+          "מסירה קדימה",
+          "פאסים",
+          "דיוק במסירה"
+        ],
+        "en": [
+          "passing",
+          "passing session",
+          "pass quality",
+          "weight of pass",
+          "short passing",
+          "long passing",
+          "through pass",
+          "pass accuracy",
+          "passing drills"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-play-forward-pass",
+        "ip-create-passing-options",
+        "ip-support-angles"
+      ]
+    },
+    {
+      "id": "receiving-and-first-touch",
+      "categoryId": "technique",
+      "label": {
+        "he": "קליטה ונגיעה ראשונה",
+        "en": "Receiving & First Touch"
+      },
+      "definition": {
+        "he": "קליטת הכדור והמגע הראשון: כיוון המגע, גוף פתוח, קליטה לשטח, מגע אחד לפני הלחץ והחלטה מה הפעולה הבאה.",
+        "en": "Receiving the ball and the first touch: the direction of the touch, an open body, receiving into space, a touch away from pressure and the decision for the next action."
+      },
+      "synonyms": {
+        "he": [
+          "קליטה",
+          "קליטות",
+          "נגיעה ראשונה",
+          "מגע ראשון בקליטה",
+          "קליטה ונגיעה ראשונה",
+          "קליטת כדור",
+          "קליטה לכיוון",
+          "שליטה בכדור נכנס"
+        ],
+        "en": [
+          "receiving",
+          "receiving and first touch",
+          "first touch",
+          "receive and turn",
+          "control the ball",
+          "receiving the ball",
+          "first touch away from pressure"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-create-passing-options",
+        "ip-play-forward-dribble"
+      ]
+    },
+    {
+      "id": "running-with-the-ball",
+      "categoryId": "technique",
+      "label": {
+        "he": "ריצה עם כדור",
+        "en": "Running with the Ball"
+      },
+      "definition": {
+        "he": "הובלת הכדור במהירות לשטח פתוח: ריצה עם הכדור, מגע ארוך ומגע קצר, ראש למעלה, הכרעה מתי להוביל ומתי למסור.",
+        "en": "Carrying the ball at pace into open space: running with the ball, long and short touches, head up, and the decision when to carry and when to pass."
+      },
+      "synonyms": {
+        "he": [
+          "ריצה עם כדור",
+          "ריצה עם הכדור",
+          "הובלת כדור",
+          "הובלה עם הכדור",
+          "לרוץ עם הכדור",
+          "קארי",
+          "הובלת הכדור קדימה"
+        ],
+        "en": [
+          "running with the ball",
+          "run with the ball",
+          "carrying the ball",
+          "carry the ball",
+          "ball carrying",
+          "driving with the ball",
+          "dribble at speed"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-play-forward-dribble"
+      ]
+    },
+    {
+      "id": "shielding-the-ball",
+      "categoryId": "technique",
+      "label": {
+        "he": "הגנה על הכדור בגוף",
+        "en": "Shielding the Ball"
+      },
+      "definition": {
+        "he": "הגנה על הכדור בגוף מול לחץ: גוף בין היריב לכדור, ידיים וזרועות חוקיים, רגל רחוקה, הכרעה מתי להחזיק ומתי להצמיד ולשחרר.",
+        "en": "Protecting the ball with the body under pressure: the body between the opponent and the ball, legal arm use, the far foot, and the decision when to hold and when to lay it off."
+      },
+      "synonyms": {
+        "he": [
+          "הגנה על הכדור בגוף",
+          "הגנה על הכדור",
+          "שמירה על הכדור בגוף",
+          "הגנה בגוף על הכדור",
+          "סגירת הכדור",
+          "הסתרת הכדור",
+          "להגן על הכדור",
+          "החזקת כדור תחת לחץ"
+        ],
+        "en": [
+          "shielding the ball",
+          "shielding",
+          "shield the ball",
+          "protect the ball",
+          "hold up the ball",
+          "body between the ball and the opponent",
+          "hold-up play"
+        ]
+      },
+      "gameMoments": [
+        "inPossession"
+      ],
+      "principleIds": [
+        "ip-play-forward-dribble",
+        "ip-1v1-attack"
       ]
     },
     {

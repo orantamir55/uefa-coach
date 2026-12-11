@@ -96,9 +96,9 @@ describe('hidden drills (v2.5)', () => {
     assert.equal(aliases['u13-intermediate-11v11-building-up'], 'u13-intermediate-four-part-ip-buildup');
     assert.equal(aliases['u11-u12-intermediate-ptp-pressing'], 'u11-u12-intermediate-ptp-blocks-def-compactness');
   });
-  it('v2.21 shownOnly allowlist is 265 (249 + 17 B6 r1 − 1 gate hide); v2.6 overlays stay hidden', () => {
+  it('v2.22 shownOnly allowlist is 320 (265 + 54 B7 r1 + 1 un-hidden dl-act); v2.6 overlays stay hidden', () => {
     const allow = hiddenDoc.shownOnly || [];
-    assert.equal(allow.length, 265);
+    assert.equal(allow.length, 320);
     assert.equal(hidden.filter((h) => h.release === 'v2.8').length, 0);
     assert.equal((hiddenDoc.shownOnlyMeta?.fullyPassed || []).length, 3);
     assert.equal((hiddenDoc.shownOnlyMeta?.awaitingBasisNoteLabel || []).length, 21);
@@ -112,7 +112,7 @@ describe('hidden drills (v2.5)', () => {
       assert.ok(allow.includes(id), id);
       assert.ok(ids.has(id), id);
     }
-    assert.equal(shownIds.length, 265);
+    assert.equal(shownIds.length, 320);
     const v213StillShown = ['drill-u17-tda-prac-6v5-break', 'drill-u15-tad-main-8v7-rest-defence'];
     for (const id of v213StillShown) {
       assert.ok(!hidden.some((h) => h.id === id), id);
@@ -157,14 +157,12 @@ describe('hidden drills (v2.5)', () => {
       assert.ok(allow.includes(id), id);
       assert.ok(ids.has(id), id);
     }
-    const v221Hidden = ['drill-u14-dl-act-5v5-plus-gk-step-up-together'];
-    for (const id of v221Hidden) {
-      assert.ok(hidden.some((h) => h.id === id && h.release === 'v2.21'), id);
-      assert.ok(!allow.includes(id), id);
-      assert.ok(!ids.has(id), id);
-    }
-    assert.equal(hidden.filter((h) => h.release === 'v2.21').length, 1);
-    assert.equal(hidden.length, 65);
+    // v2.22: B7 fixed the name (lint:counts 0), so the v2.21 hide is lifted
+    const v222Unhidden = 'drill-u14-dl-act-5v5-plus-gk-step-up-together';
+    assert.ok(!hidden.some((h) => h.id === v222Unhidden));
+    assert.ok(allow.includes(v222Unhidden) && ids.has(v222Unhidden));
+    assert.equal(hidden.filter((h) => h.release === 'v2.21').length, 0);
+    assert.equal(hidden.length, 64);
 
 
   });
