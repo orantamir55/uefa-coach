@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { buildSessionV2 } from '../js/generator-v2.js';
 import { setTaxonomyData } from '../js/taxonomy.js';
+import { isNotApplicable } from './lib/coverage-matrix.mjs';
 import { setPartTags, drillFitsPart, isNoSession } from '../js/part-fit.js';
 import { combos, loadV2Ctx, topicsOf } from './sweep-v2.mjs';
 
@@ -45,10 +46,13 @@ function uncoveredTopicAges({ drillsDoc, templatesDoc, taxonomy }) {
     if (!(c.subIds || []).length) topics.push({ taxonomyCategory: c.id });
   }
   const missing = [];
+  let total = 0;
   for (const ageYears of ages) {
     const players = ageYears <= 12 ? 14 : 20;
     const goalkeepers = ageYears <= 12 ? 0 : 2;
     for (const t of topics) {
+      if (isNotApplicable(t.taxonomySubCategory, ageYears)) continue;
+      total++;
       const req = { ageYears, durationMin: 90, players, goalkeepers, ...t };
       const s = buildSessionV2(req, { drillsDoc, templatesDoc }, { seed: 1 });
       if (isNoSession(s) || !(s?.blocks || s?.parts || []).length) {
@@ -56,6 +60,7 @@ function uncoveredTopicAges({ drillsDoc, templatesDoc, taxonomy }) {
       }
     }
   }
+  missing.total = total;
   return missing;
 }
 
@@ -88,6 +93,7 @@ const report = [
   `lint:part-fit templates ${tplErrs.length} violations`,
   `lint:part-fit sweep ${sweep.n} requests, ${sweep.noSession} no-session, ${sweep.errs.length} violations`,
   `uncovered topic×age: ${missing.length}`,
+  `coverage: ${missing.total - missing.length}/${missing.total} topic×age (excl. not-applicable pass-in-dribble-in U13–U18)`,
   missing.length ? `short list: ${missing.slice(0, 40).join('; ')}${missing.length > 40 ? ` … +${missing.length - 40} more` : ''}` : '',
   ...tplErrs.slice(0, 20),
   ...sweep.errs.slice(0, 20),

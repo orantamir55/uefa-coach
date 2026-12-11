@@ -74,7 +74,8 @@ export function generateHarshBank() {
     ['he', 'הגנה על קרנות של היריב, U15, 16 שחקנים'],
     ['he', 'קרנות בהגנה בלבד, נערים ג׳, 16 שחקנים'],
   ];
-  cornersDef.forEach(([lang, text], i) => add(`sp-corner-def-${i}`, lang, text, { gap: 'corners-defending' }));
+  // v2.23: batch 8 has corners-defending drills for U13–U18, so these are plans now (was an honest gap until v2.22)
+  cornersDef.forEach(([lang, text], i) => add(`sp-corner-def-${i}`, lang, text, { sub: 'corners-defending', plan: true }));
 
   const throwIns = [
     ['en', 'only throw-ins, U12, 14 players'],
@@ -220,8 +221,10 @@ export function generateHarshBank() {
     const rec = (idx.subCategories || []).find((s) => s.id === gid);
     if (!rec) return;
     const [enAge, heAge] = ages[i % ages.length];
-    add(`gap-he-${gid}`, 'he', `אימון ${rec.label.he}, ${heAge}, 16 שחקנים`, { gap: gid });
-    add(`gap-en-${gid}`, 'en', `${rec.label.en} session, ${enAge}, 16 players, 75 min`, { gap: gid });
+    // v2.23: batch 8 filled throw-ins for U13–U18 (these requests are U15/U13/U17/U14: plans)
+    const exp = gid === 'throw-ins' ? { sub: gid, plan: true } : { gap: gid };
+    add(`gap-he-${gid}`, 'he', `אימון ${rec.label.he}, ${heAge}, 16 שחקנים`, exp);
+    add(`gap-en-${gid}`, 'en', `${rec.label.en} session, ${enAge}, 16 players, 75 min`, { ...exp });
   });
   // Natural phrasings for the sub-categories QA saw falling back silently
   const natural = [

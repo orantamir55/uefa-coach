@@ -320,7 +320,19 @@
     "drill-u15-hea-act-5v5-plus-gk-head-from-a-throw",
     "drill-u15-hea-main-9v9-plus-2gk-crosses-and-headers",
     "drill-u15-hea-fg-11v11-headed-goals-count-double",
-    "drill-u14-dl-act-5v5-plus-gk-step-up-together"
+    "drill-u14-dl-act-5v5-plus-gk-step-up-together",
+    "drill-u15-cdf-act-5v5-plus-gk-defend-the-corner",
+    "drill-u15-cdf-prac-6v4-plus-gk-zones-and-the-second-ball",
+    "drill-u15-cdf-main-9v9-plus-2gk-defend-and-break-out",
+    "drill-u15-cdf-fg-11v11-every-corner-defended-counts",
+    "drill-u15-thr-act-5v5-plus-gk-throw-and-attack",
+    "drill-u15-thr-prac-5v5-plus-gk-throw-in-near-your-goal",
+    "drill-u15-thr-main-9v9-plus-2gk-win-it-keep-it-use-it",
+    "drill-u15-thr-fg-11v11-keep-it-after-the-throw",
+    "drill-u15-gkk-act-5v5-plus-gk-play-out-from-the-goal-kick",
+    "drill-u15-gkk-prac-6v4-plus-gk-short-or-long",
+    "drill-u15-gkk-main-9v9-plus-2gk-every-restart-a-goal-kick",
+    "drill-u15-gkk-fg-11v11-play-out-to-halfway"
   ],
   "shownOnlyMeta": {
     "source": "/workspace/soccer-trainer/docs/hebrew-clear-b1d-review.md#רשימת-סטטוס-לגרסה-v2.6",

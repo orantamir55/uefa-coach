@@ -918,7 +918,7 @@ export function buildSessionV2(request, { drillsDoc, templatesDoc }, opts = {}) 
   const main = topic.main || categoryOfRequest(request);
   const sub = topic.sub;
   const subHasContent = true; // resolveV2Topic only returns topics the library can fill
-  const ballSize = Number(request.ballSize?.size || request.ballSize) || (ageYears <= 8 ? 3 : ageYears <= 12 ? 4 : 5);
+  const ballSize = Number(request.ballSize?.size || request.ballSize) || (ageYears <= 8 ? 3 : ageYears <= 13 ? 4 : 5); // v2.23: age policy, size 4 through U13, 5 from U14 (never the drill ballSize)
   const full = outfield >= 20 && goalkeepers >= 2;
 
   // Oran's session #1 is used as is for its topic and age.
