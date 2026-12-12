@@ -227,6 +227,189 @@ function v2Row(testid, label, text, cls = '') {
   return `<p${cls ? ` class="${cls}"` : ''} data-testid="${testid}"><strong>${v2Esc(label)}:</strong> ${text}</p>`;
 }
 
+
+/* ------------------------------------------------------------------------------------------------
+ * v2.30 — Oran's sharp drill card (deterministic extraction; library data untouched).
+ * «מהלך התרגיל» / Drill flow next to the diagram, compact chips, 2–3 «ניקוד וחוקים» bullets,
+ * «דגשי אימון», and a collapsed «פרטים נוספים» holding every boilerplate sentence (nothing is lost).
+ * ---------------------------------------------------------------------------------------------- */
+const DC_DEFAULT_FLOW = ['משחק אמיתי לפי החוקים של החלק הזה.', 'A live game under the block rules.'];
+/** Boilerplate classes, in precedence order: [key, EN sentence-start, HE sentence-start, EN anywhere, HE anywhere]. */
+const DC_CLASSES = [
+  ['safety',
+    /^(if a player is (hurt|injured)|heading cap|no heading|if a player (heads|with an armband)|a deliberate header|no tackling|every player who reaches \d+|for u\d+ and older: ?heading)/i,
+    /^(אם שחקן נפגע|תקרת נגיחות|אין נגיחות|נגיחה מכוונת|אין תיקולים|אם שחקן נוגע|אם שחקן עם|כל שחקן שהגיע|שחקן שהגיע ל|לבני \d+ ומעלה: ?תקרת)/,
+    /\bheads? the ball at most\b|\bheading cap\b/i, /תקרת נגיחות/],
+  ['activeRest', /^the rest is active/i, /^המנוחה פעילה/, /\bactive rest\b/i, /מנוחה פעילה/],
+  ['timing',
+    /^(these (work and rest )?times|play (\d+|one|two|three|four|five|six|seven|eight) bouts?|plus \d+ minutes|(two|\d+) halves of)/i,
+    /^(זמני העבודה|הזמנים האלה|משחקים (\d+|שני|שלושה|ארבעה|חמישה|שישה|שבעה|שמונה) סבבים|בנוסף, \d+ דקות|(\d+|שתי) מחציות)/,
+    /not a UEFA requirement/i, /לא דרישה של אופ/],
+  ['tie', /^(tie rule|tie-break|if the (score|points)\b[^.]*\b(level|tied|equal))/i, /^(כלל תיקו|אם הניקוד שווה|אם הנקודות שוות)/, /\btie rule\b/i, /כלל תיקו/],
+  ['solo',
+    /^(if the coach is (working )?alone|the head coach|a named assistant|the named assistant|one (named )?assistant|an assistant|the coach speaks only|each (team|pitch|station|player) (calls|keeps|counts)|the players keep the score|a player calls his)/i,
+    /^(אם המאמן עובד|המאמן הראשי|עוזר שנקבע|העוזר שנקבע|עוזר אחד|המאמן מדבר רק|כל (קבוצה|מגרש|תחנה|שחקן) (קוראת|מנהל|מנהלת|סופר)|השחקנים מנהלים את|שחקן קורא את)/,
+    /\bworking alone\b|without a tracker|\bout loud\b|disputed point/i, /עובד לבד|בלי רושם|בקול|במחלוקת/],
+  ['scaling', /^(age scaling|for u\d+\b|with more or fewer|with a smaller group|with \d+ players|squad of)/i, /^(התאמה לגיל|לבני \d+|כשיש (יותר|פחות|\d+)|בסגל של)/, /more or fewer players/i, /יותר שחקנים או פחות/],
+  ['rotation', /^(after every bout|nobody waits|everyone is active|goal rotation|the teams swap ends)/i, /^(אחרי כל סבב|אף אחד לא|כולם פעילים|רוטציית שער|הקבוצות מחליפות)/, /\bnobody (waits|stands still)\b|everyone is active/i, /אף אחד לא מחכה|וכולם פעילים|כולם פעילים\./],
+  ['turnover', /^(a regain is|a turnover is|possession changes|(when|if) the ball goes out|over a (side|end) line|every time the ball (goes over|leaves))/i, /^(חטיפה היא|איבוד הוא|(כש|אם )הכדור יוצא|מעל קו|בכל פעם שהכדור (יוצא|עובר))/, /^$/, /^$/],
+];
+const DC_LAW = { en: /^(the offside law|normal 11 versus 11|there is no offside)/i, he: /^(חוק הנבדל|חוקי המשחק הרגילים|אין נבדל)/ };
+const DC_SCORE = { en: /\b(points?|scores?|scoring|goals?|wins?)\b/i, he: /נקוד|שער|מבקיע|מנצח|ניצחון/ };
+const DC_SETUP = {
+  en: /^(the player in goal\b|the goalkeepers are (field|outfield)|this is (the )?(part|block)\b|that is \d+ players|together (that|this) is|equipment:|the goalkeepers wear|spare balls|the penalty areas?\b|one named assistant|squad of|there (are|is) (a|an|one|two|three|four|\d+) (identical )?(pitch|pitches|station|stations|area|areas|square|grid)\b|(one|two|three|four|\d+) (identical )?(pitch|pitches|station|stations|square|squares|grids?) of\b|a full pitch\b|the main pitch is|pitch \d+ (is|of)\b|each (pitch|station) has\b|a line of)/i,
+  he: /^(השחקן בשער|השוערים הם שחקני|זה(ו)? החלק|יחד (אלה|זה)|ציוד:|השוערים לובשים|כדורי חילוף|הרחב(ה|ות) \(|עוזר אחד|כשיש \d+|יש (\d+|שני|שתי|שלושה) (מגרשים|תחנות)|(\d+|שני|שתי) (מגרשים|תחנות) (זהים|זהות|בגודל)|מגרש (אחד|מלא|\d+) בגודל|המגרש הראשי בגודל|משחקים ב(שני|\d+) מגרשים|קו של|בכל (מגרש|תחנה) יש)/,
+};
+const DC_DIMS = { en: /\d+(\.\d+)?\s*(by|x|×)\s*\d+|\bmetres?\b/i, he: /\d+\s*(על|×)\s*\d+|מטר/ };
+const DC_ACTION = { en: /\b(pass(es)?|scores?|attacks?|defends?|wins?|keeps?|press(es)?|dribbles?|shoots?|tries|try|plays?)\b/i, he: /מוסר|מסירות|מבקיע|תוקפ(ת|ים) את|מגנ(ה|ים) על|מנסה|מנסים|לוחצ|מכדרר|בועט|שומר(ת|ים)? על הכדור|חוטפ|מנצח|משחק(ת|ים)? עם/ };
+export const DC_GROUP_LABEL = {
+  more: { he: 'חוקים נוספים', en: 'More rules' },
+  safety: { he: 'בטיחות', en: 'Safety' },
+  turnover: { he: 'חטיפה, יציאות והחזרה למשחק', en: 'Turnovers and restarts' },
+  tie: { he: 'כלל תיקו', en: 'Tie-breaker' },
+  solo: { he: 'שיפוט ומאמן לבד', en: 'Refereeing and solo coach' },
+  scaling: { he: 'התאמה לגיל ולמספר השחקנים', en: 'Scaling for age and numbers' },
+  rotation: { he: 'סבב: אף אחד לא מחכה', en: 'Rotation: nobody waits' },
+  timing: { he: 'זמנים', en: 'Timing' },
+  activeRest: { he: 'מנוחה פעילה', en: 'Active rest' },
+};
+const DC_GROUP_ORDER = ['more', 'safety', 'turnover', 'tie', 'solo', 'scaling', 'rotation', 'timing', 'activeRest'];
+const dcLang = (lang) => (lang === 'he' ? 'he' : 'en');
+const dcNorm = (s) => String(s ?? '').replace(/[\s.!?…,;:״"'׳«»“”()\-–—]+/g, ' ').trim().toLowerCase();
+const dcSentences = (text) => splitSentences(text).map((s) => s.trim()).filter((s) => s.length > 1);
+
+/** Boilerplate class of one rule sentence ('' = a real scoring/rule sentence). */
+export function dcClassify(sentence, lang = 'he') {
+  const s = String(sentence ?? '').trim();
+  const he = dcLang(lang) === 'he';
+  for (const [key, enStart, heStart, enAny, heAny] of DC_CLASSES) {
+    if ((he ? heStart : enStart).test(s)) return key;
+    const any = he ? heAny : enAny;
+    if (any.source !== '^$' && any.test(s)) return key;
+  }
+  return '';
+}
+
+/**
+ * «ניקוד וחוקים»: 2–3 visible bullets (scoring sentences first, plus one safety bullet when the drill has one),
+ * every other sentence grouped by class for «פרטים נוספים». Never empty when the drill has any rule text.
+ */
+export function dcSplitRules(item, lang = 'he') {
+  const L = dcLang(lang);
+  const scoringText = v2Pick(item?.scoring?.text || item?.scoring, L);
+  const rulesText = v2Pick(item?.authoredRules || item?.rulesConstraints, L);
+  const seen = new Set(); const all = [];
+  for (const s of [...dcSentences(scoringText), ...dcSentences(rulesText)]) { const k = dcNorm(s); if (!k || seen.has(k)) continue; seen.add(k); all.push(s); }
+  const groups = {}; const main = []; const safety = [];
+  for (const s of all) {
+    const c = dcClassify(s, L);
+    if (!c) main.push(s);
+    else if (c === 'safety') safety.push(s);
+    else (groups[c] ||= []).push(s);
+  }
+  const law = main.filter((s) => DC_LAW[L].test(s));
+  const real = main.filter((s) => !DC_LAW[L].test(s));
+  // a drill with its own short scoring text: those sentences are the score bullets; score sentences of the long
+  // rules prose (often the same rule in other words) move to «חוקים נוספים».
+  const ownScore = scoringText && rulesText && dcNorm(scoringText) !== dcNorm(rulesText) ? new Set(dcSentences(scoringText)) : null;
+  const score = real.filter((s) => DC_SCORE[L].test(s) && (!ownScore || ownScore.has(s)));
+  const other = real.filter((s) => !DC_SCORE[L].test(s));
+  const room = safety.length ? 2 : 3;
+  let bullets = [...score, ...other, ...law].slice(0, room);
+  if (!bullets.length) bullets = all.filter((s) => dcClassify(s, L) !== 'safety').slice(0, 1);
+  if (!bullets.length && all.length) bullets = [all[0]];
+  if (safety.length && bullets.length < 3 && !bullets.includes(safety[0])) bullets.push(safety[0]);
+  const used = new Set(bullets);
+  const more = main.filter((s) => !used.has(s));
+  if (more.length) groups.more = more;
+  const restSafety = safety.filter((s) => !used.has(s));
+  if (restSafety.length) groups.safety = restSafety;
+  for (const k of Object.keys(groups)) groups[k] = groups[k].filter((s) => !used.has(s));
+  const ordered = DC_GROUP_ORDER.filter((k) => groups[k]?.length).map((k) => ({ key: k, label: DC_GROUP_LABEL[k][L], items: groups[k] }));
+  return { bullets, groups: ordered, all };
+}
+
+/** Setup / boilerplate sentence of the organisation prose (dimensions, equipment, scaling, nobody waits…). */
+export function dcIsSetup(sentence, lang = 'he') {
+  const L = dcLang(lang); const s = String(sentence ?? '').trim();
+  if (DC_SETUP[L].test(s)) return true;
+  if (dcClassify(s, L)) return true;
+  return DC_DIMS[L].test(s) && !DC_ACTION[L].test(s);
+}
+// flow reads as the live drill: parentheticals (player counts, bib colours, dimension asides) stay in «ארגון מלא»
+const dcStripCounts = (s) => s.replace(/\s*\([^()]*\)/g, '').replace(/\s+([,.;:])/g, '$1').trim();
+
+/**
+ * «מהלך התרגיל» / Drill flow: 2–3 whole sentences — who has the ball, what each team does, how you score.
+ * Sources (in order): the authored flow, the live sentences of the organisation prose, one scoring sentence;
+ * the drill's essence only when nothing else is left. Whole sentences only (never a mid-sentence cut).
+ */
+export function dcDrillFlow(item, lang = 'he', rules = null) {
+  const L = dcLang(lang);
+  const r = rules || dcSplitRules(item, L);
+  const ess = new Set(dcSentences(v2Pick(item?.essence, L)).map(dcNorm));
+  const flowText = v2Pick(item?.flow, L);
+  const authoredFlow = flowText && !DC_DEFAULT_FLOW.includes(flowText.trim()) ? flowText : '';
+  const cands = [];
+  const push = (s) => { const t = dcStripCounts(s); const k = dcNorm(t); if (/^(ליד|לצד זה|בנוסף|וגם|alongside|also|and|plus)(?=[\s,])/i.test(t) || t.split(/\s+/).length < 4) return; if (t.length > 3 && k && !ess.has(k) && !cands.some((c) => dcNorm(c) === k)) cands.push(t); };
+  for (const s of dcSentences(authoredFlow)) if (!dcIsSetup(s, L)) push(s);
+  for (const s of dcSentences(v2Pick(item?.authoredOrganisation, L))) if (!dcIsSetup(s, L)) push(s);
+  const scoreS = [...r.bullets, ...r.all].find((x) => DC_SCORE[L].test(x) && !dcClassify(x, L) && !dcIsSetup(x, L));
+  let out = cands.slice(0, 2);
+  const hasScore = () => out.some((x) => DC_SCORE[L].test(x));
+  // fill to 2 live sentences: remaining flow/organisation sentences, then a non-score rule (what the teams do)
+  const fill = [...cands.slice(2), ...r.bullets.filter((x) => !DC_SCORE[L].test(x) && !dcClassify(x, L) && !dcIsSetup(x, L) && !DC_LAW[L].test(x))];
+  for (const x of fill) { if (out.length >= (hasScore() || !scoreS ? 2 : 2)) break; if (!out.some((c) => dcNorm(c) === dcNorm(x))) out.push(x); }
+  if (!hasScore() && scoreS && !out.some((c) => dcNorm(c) === dcNorm(scoreS))) out.push(scoreS);
+  if (out.length < 2) for (const x of r.bullets) { if (out.length >= 2) break; if (!dcIsSetup(x, L) && !out.some((c) => dcNorm(c) === dcNorm(x))) out.push(x); }
+  if (!out.length) out = dcSentences(v2Pick(item?.essence, L)).slice(0, 2);
+  if (!out.length) out = r.bullets.slice(0, 2);
+  if (!out.length) out = dcSentences(v2Pick(item?.objective, L)).slice(0, 2);
+  out = out.slice(0, 3);
+  while (out.length > 2 && out.join(' ').length > 480) out.splice(1, 1);
+  return out;
+}
+
+const dcSecs = (n) => { const x = Number(n) || 0; if (x < 60) return { v: x, u: '″' }; if (x % 60 === 0) return { v: x / 60, u: '′' }; return { v: Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0'), u: '' }; };
+/** Compact data strip: pitch size, player format, stations, work/rest, equipment summary. */
+export function dcChips(item, lang = 'he') {
+  const he = dcLang(lang) === 'he';
+  const chips = [];
+  const a = item?.areaM;
+  if (a?.length && a?.width) chips.push({ key: 'pitch', text: he ? 'מגרש ' + a.length + '×' + a.width + ' מ׳' : a.length + '×' + a.width + ' m pitch' });
+  const fmt = item?.playerAllocation?.formatLabel?.[he ? 'he' : 'en'];
+  if (fmt) chips.push({ key: 'format', text: fmt });
+  const st = (item?.playerAllocation?.perArea || []).length;
+  if (st) chips.push({ key: 'stations', text: he ? (st === 1 ? 'תחנה אחת' : st + ' תחנות') : (st === 1 ? '1 station' : st + ' stations') });
+  const w = item?.workRest;
+  if (w?.reps && w?.workSec) {
+    const wk = dcSecs(w.workSec); const rs = dcSecs(w.restSec ?? 0);
+    chips.push({ key: 'workrest', text: he ? w.reps + '×' + wk.v + wk.u + ' · מנוחה ' + rs.v + rs.u : w.reps + '×' + wk.v + wk.u + ' · ' + rs.v + rs.u + ' rest' });
+  }
+  const c = item?.equipment?.counts;
+  if (c) {
+    const names = he ? { balls: 'כדורים', cones: 'קונוסים', bibs: 'גופיות', goals: 'שערים', miniGoals: 'שערים קטנים' } : { balls: 'balls', cones: 'cones', bibs: 'bibs', goals: 'goals', miniGoals: 'mini-goals' };
+    const one = he ? { balls: 'כדור אחד', cones: 'קונוס אחד', bibs: 'גופייה אחת', goals: 'שער אחד', miniGoals: 'שער קטן אחד' } : { balls: '1 ball', cones: '1 cone', bibs: '1 bib', goals: '1 goal', miniGoals: '1 mini-goal' };
+    const bits = Object.keys(names).filter((k) => Number(c[k]) > 0).map((k) => (Number(c[k]) === 1 ? one[k] : c[k] + ' ' + names[k]));
+    if (bits.length) chips.push({ key: 'equipment', text: bits.join(' · ') });
+  }
+  return chips;
+}
+
+/** Concise coaching points: trimmed, deduplicated, at most 5 (text never cut). */
+export function dcCoachingPoints(item, lang = 'he') {
+  const seen = new Set(); const out = [];
+  for (const p of v2ListOf(item?.coachingPoints, dcLang(lang))) { const t = String(p ?? '').replace(/\s+/g, ' ').trim(); const k = dcNorm(t); if (!t || seen.has(k)) continue; seen.add(k); out.push(t); }
+  return out.slice(0, 5);
+}
+
+/** The whole card model for one block / part (pure; used by renderV2Card and tests). */
+export function drillCardModel(item, lang = 'he') {
+  const L = dcLang(lang);
+  const rules = dcSplitRules(item, L);
+  return { flow: dcDrillFlow(item, L, rules), chips: dcChips(item, L), rules: rules.bullets, details: rules.groups, allRules: rules.all, points: dcCoachingPoints(item, L) };
+}
+
 /**
  * One block / part card.
  * opts: { lang, face, renderDiagram, depth, readOnly, debug }
@@ -237,10 +420,15 @@ export function renderV2Card(item, session, opts) {
   const id = item.id;
   const isPtp = !!session.blocks;
   const T = (h, e) => (he ? h : e);
-  const points = v2ListOf(item.coachingPoints, lang).slice(0, 5).map((x) => face(x));
+  const model = drillCardModel(item, lang);
+  const F = (x) => face(x) || '';
+  const flow = model.flow.map(F).filter(Boolean);
+  const chips = model.chips.map((c) => ({ ...c, text: F(c.text) })).filter((c) => c.text);
+  const ruleBullets = model.rules.map(F).filter(Boolean);
+  const points = model.points.map(F).filter(Boolean);
+  const detailGroups = model.details.map((g) => ({ ...g, items: g.items.map(F).filter(Boolean) })).filter((g) => g.items.length);
   const alloc = allocationLines(item.playerAllocation, lang).map((x) => v2Esc(face(x)));
   const basis = item.scoring?.basis ? scoringBasisLabel(item.scoring.basis, lang) : '';
-  const scoringText = face(item.scoring?.text || item.scoring);
   const pressure = V2_PRESSURE[item.pressureLevel] ? V2_PRESSURE[item.pressureLevel][he ? 'he' : 'en'] : '';
   const modern = (item.modernPrinciples || []).map((m) => (V2_MODERN_LABEL[m] || {})[he ? 'he' : 'en']).filter(Boolean);
   const minutesWord = T('דק׳', 'min');
@@ -255,11 +443,17 @@ export function renderV2Card(item, session, opts) {
     hostTestId: `diagram-${id}`,
   };
   const diagramSvg = item.diagram ? renderDiagramPhases212(item.diagram, diagramOpts, renderDiagram) : '';
-  const orgMain = item.organisationIsOran ? face(item.organisation) : face(item.organisation);
+  const orgMain = face(item.organisation);
+  const authoredOrg = F(v2Pick(item.authoredOrganisation, lang));
+  const timingNote = F(v2Pick(item.workRest?.note, lang));
   const name = face(item.name);
+  const flowHtml = flow.length ? `<section class="v2-flow" data-testid="drill-flow-${id}" data-flow-sentences="${flow.length}"><h4 class="v2-sec-h">${T('מהלך התרגיל', 'Drill flow')}</h4><p>${flow.map((s) => v2Esc(s)).join(' ')}</p></section>` : '';
+  const moreId = `more-body-${id}`;
+  const neutralText = item.neutral?.count ? (he ? `${item.neutral.count} נייטרלים, ${typeof item.neutral.touchLimit === 'object' && item.neutral.touchLimit ? face(item.neutral.touchLimit) : `עד ${item.neutral.touchLimit || 2} נגיעות`}, לא מבקיעים` : `${item.neutral.count} neutrals, ${typeof item.neutral.touchLimit === 'object' && item.neutral.touchLimit ? face(item.neutral.touchLimit) : `max ${item.neutral.touchLimit || 2} touches`}, cannot score`) : '';
+  const title = session.blocks ? ptpHeadingLine(opts.blockIndex, id, lang, item.durationMin) : `${blockLabel(id, lang)} · ${item.durationMin}′`;
   return `
   <article class="card phase-card v2-card" data-testid="phase-${id}" data-phase-id="${id}" data-v2-item="${id}" data-block-count="1" data-pressure="${v2Esc(item.pressureLevel || '')}">
-    <h3 data-testid="phase-title-${id}">${v2Esc(session.blocks ? ptpHeadingLine(opts.blockIndex, id, lang, item.durationMin) : `${blockLabel(id, lang)} · ${item.durationMin}′`)}${debug ? ` <span class="dev-seed">[${v2Esc(id)}]</span>` : ''}</h3>
+    <h3 data-testid="phase-title-${id}">${v2Esc(title)}${debug ? ` <span class="dev-seed">[${v2Esc(id)}]</span>` : ''}</h3>
     ${readOnly ? '' : `<div class="stepper no-print" data-testid="phase-time-${id}">
       <button type="button" data-testid="phase-time-dec-${id}" data-v2time="${id}" data-dir="-1" aria-label="${T('פחות דקה', 'One minute less')}">−</button>
       <span class="val">${item.durationMin}</span>
@@ -267,27 +461,38 @@ export function renderV2Card(item, session, opts) {
     </div>`}
     <h3 data-testid="drill-name-${id}">${v2Esc(name)}</h3>
     ${renderEssence(item, { lang, face, testid: `essence-${id}`, shownFields: item.objective ? ['objective'] : [] })}
-    ${wrapDiagramFs213(diagramSvg, `diagram-${id}`, item.diagram, lang)}${item.diagramNote ? `
+    <div class="v2-top${flowHtml ? '' : ' v2-top-solo'}" data-testid="card-top-${id}">
+      <div class="v2-top-diagram">${wrapDiagramFs213(diagramSvg, `diagram-${id}`, item.diagram, lang)}</div>
+      ${flowHtml}
+    </div>${item.diagramNote ? `
     <p class="diagram-note" data-testid="diagram-note-${id}">${v2Esc(face(v2Pick(item.diagramNote, lang)))}</p>` : ''}
+    ${chips.length ? `<ul class="v2-chips" data-testid="chips-${id}" aria-label="${T('נתוני התרגיל', 'Drill data')}">${chips.map((c) => `<li class="v2-chip" data-chip="${c.key}">${v2Esc(c.text)}</li>`).join('')}</ul>` : ''}
     <p data-testid="drill-time-${id}"><strong>${item.durationMin} ${minutesWord}</strong><span class="alloc-inline" data-testid="alloc-inline-${id}" data-alloc-total="${allocationTotal(item.playerAllocation)}"> · ${v2Esc(item.playerAllocation?.formatLabel?.[he ? 'he' : 'en'] || '')} · ${allocationTotal(item.playerAllocation)} ${T('שחקנים, וכולם משחקים', 'players, all playing')}</span>${item.transitionMin ? ` · ${T('כולל', 'incl.')} ${item.transitionMin} ${T('דקות מעבר', 'min transition')}` : ''}${pressure ? ` · <span data-testid="pressure-${id}">${v2Esc(pressure)}</span>` : ''}</p>
     ${item.coachesRequired ? `<p class="v2-staff" data-testid="staff-${id}"><strong>${T('מאמנים', 'Coaches')}:</strong> ${item.coachesRequired}${item.staff?.ideal && item.staff.ideal > item.coachesRequired ? ` ${T(`(מומלץ ${item.staff.ideal})`, `(ideally ${item.staff.ideal})`)}` : ''}</p>` : ''}
-    ${item.workRest?.reps && item.workRest?.workSec ? `<p class="v2-staff print-full-only" data-testid="workrest-${id}"><strong>${T('עבודה ומנוחה', 'Work / rest')}:</strong> ${item.workRest.reps}×${item.workRest.workSec}${T(' שניות', 's')} / ${item.workRest.restSec ?? 0}${T(' שניות מנוחה פעילה', 's active rest')}</p>` : ''}
-    ${item.equipmentJustification ? `<details class="v2-equip-why print-full-only" data-testid="equip-why-${id}"><summary>${T('למה הציוד הזה?', 'Why this equipment?')}</summary><p>${v2Esc(face(v2Pick(item.equipmentJustification, lang)))}</p></details>` : ''}
+    <div class="v2-rules-box" data-testid="scoring-${id}"><h4 class="v2-sec-h">${T('ניקוד וחוקים', 'Scoring &amp; rules')}${basis ? ` <span class="basis-label" data-testid="scoring-basis-${id}" data-basis="${v2Esc(item.scoring.basis)}">${v2Esc(basis)}</span>` : ''}</h4>
+      <ul class="v2-rules" data-testid="rules-main-${id}">${ruleBullets.map((x) => `<li>${v2Esc(x)}</li>`).join('')}</ul></div>
+    <h4 class="v2-sec-h">${T('דגשי אימון', 'Coaching points')}</h4>
+    <ul class="points" data-testid="drill-points-${id}">${points.map((x) => `<li>${v2Esc(x)}</li>`).join('')}</ul>
+    ${item.successCriteria ? v2Row(`success-${id}`, T('איך יודעים שהתרגיל הצליח', 'Success criteria'), v2Esc(face(item.successCriteria))) : ''}
+    <div class="v2-more" data-testid="more-${id}">
+      <button type="button" class="v2-more-toggle no-print" data-testid="more-toggle-${id}" data-v2more="${id}" aria-expanded="false" aria-controls="${moreId}">${T('פרטים נוספים', 'More details')}</button>
+      <div class="v2-more-body" id="${moreId}" data-testid="more-body-${id}" hidden>
     ${item.objective ? v2Row(`part-objective-${id}`, T('מטרה', 'Objective'), v2Esc(face(item.objective)), isPtp ? 'print-full-only' : '') : ''}
     ${v2Row(`drill-groups-${id}`, T('ארגון', 'Organisation'), v2Esc(orgMain))}
     <ul class="alloc" data-testid="allocation-${id}" data-alloc-total="${allocationTotal(item.playerAllocation)}" data-squad="${squadN}"><li data-testid="allocation-total-${id}"><strong>${v2Esc(allocationSummary(item.playerAllocation, squad, lang))}</strong></li>${alloc.map((x) => `<li class="print-full-only">${x}</li>`).join('')}${surplus && (item.playerAllocation?.perArea || []).some((a) => (a.breakdown?.targetPlayer || a.breakdown?.waiting || a.breakdown?.wall)) ? `<li class="muted">${v2Esc(surplus[he ? 'he' : 'en'])}</li>` : ''}</ul>
-    ${item.neutral?.count ? v2Row(`neutrals-${id}`, T('נייטרלים', 'Neutrals'), v2Esc(he ? `${item.neutral.count} נייטרלים, ${typeof item.neutral.touchLimit === 'object' && item.neutral.touchLimit ? face(item.neutral.touchLimit) : `עד ${item.neutral.touchLimit || 2} נגיעות`}, לא מבקיעים` : `${item.neutral.count} neutrals, ${typeof item.neutral.touchLimit === 'object' && item.neutral.touchLimit ? face(item.neutral.touchLimit) : `max ${item.neutral.touchLimit || 2} touches`}, cannot score`), 'print-full-only') : ''}
+    ${v2Row(`drill-how-${id}`, isPtp ? T('מהלך', 'Flow') : T('הוראות', 'Procedure'), v2Esc(face(isPtp ? item.flow : (item.procedure || item.flow))))}
+    ${authoredOrg ? v2Row(`org-full-${id}`, T('ארגון מלא', 'Full organisation'), v2Esc(authoredOrg), 'print-full-only') : ''}
+    ${detailGroups.map((g) => `<div class="v2-more-group print-full-only" data-testid="more-${g.key}-${id}" data-group="${g.key}"><p><strong>${v2Esc(g.label)}:</strong></p><ul>${g.items.map((x) => `<li>${v2Esc(x)}</li>`).join('')}</ul></div>`).join('')}
+    ${item.workRest?.reps && item.workRest?.workSec ? `<p class="v2-staff print-full-only" data-testid="workrest-${id}"><strong>${T('עבודה ומנוחה', 'Work / rest')}:</strong> ${item.workRest.reps}×${item.workRest.workSec}${T(' שניות', 's')} / ${item.workRest.restSec ?? 0}${T(' שניות מנוחה פעילה', 's active rest')}${timingNote ? ` · ${v2Esc(timingNote)}` : ''}</p>` : ''}
     ${v2Row(`drill-equipment-${id}`, T('ציוד', 'Equipment'), v2Esc(face(item.equipment)), 'print-full-only')}
-    ${v2Row(`drill-how-${id}`, isPtp ? T('מהלך', 'Flow') : T('מהלך התרגיל', 'Procedure'), v2Esc(face(isPtp ? item.flow : (item.procedure || item.flow))))}
-    <p data-testid="scoring-${id}"><strong>${T('ניקוד', 'Scoring')}:</strong> ${v2Esc(scoringText)}${basis ? ` <span class="basis-label" data-testid="scoring-basis-${id}" data-basis="${v2Esc(item.scoring.basis)}">${v2Esc(basis)}</span>` : ''}</p>
+    ${item.equipmentJustification ? `<details class="v2-equip-why print-full-only" data-testid="equip-why-${id}"><summary>${T('למה הציוד הזה?', 'Why this equipment?')}</summary><p>${v2Esc(face(v2Pick(item.equipmentJustification, lang)))}</p></details>` : ''}
+    ${neutralText ? v2Row(`neutrals-${id}`, T('נייטרלים', 'Neutrals'), v2Esc(neutralText), 'print-full-only') : ''}
     ${v2Row(`onloss-${id}`, T('באיבוד', 'On a loss'), v2Esc(face(item.onLossRule || item.onLossOfPossession?.text)), 'print-full-only')}
     ${v2Row(`scenario-${id}`, T('מצב במשחק', 'Game scenario'), v2Esc(face(item.gameScenario)), 'print-full-only')}
-    ${!isPtp ? v2Row(`rules-${id}`, T('חוקים והגבלות', 'Rules / constraints'), v2Esc(face(item.rulesConstraints)), 'print-full-only') : ''}
-    <p><strong>${T('דגשים', 'Coaching points')}</strong></p>
-    <ul class="points" data-testid="drill-points-${id}">${points.map((x) => `<li>${v2Esc(x)}</li>`).join('')}</ul>
-    ${item.successCriteria ? v2Row(`success-${id}`, T('איך יודעים שהתרגיל הצליח', 'Success criteria'), v2Esc(face(item.successCriteria))) : ''}
     ${!isPtp ? v2Row(`load-${id}`, T('להקל ולהקשות', 'Load / progression'), v2Esc(face(item.loadProgression)), 'print-full-only') : ''}
     ${modern.length ? v2Row(`modern-${id}`, T('עוד דגשים', 'Modern principles'), v2Esc(modern.join(' · ')), 'print-full-only') : ''}
+      </div>
+    </div>
     ${debug && (item.playerAllocation?.discrepancyNote || item.playerAllocation?.authoredNote || item.playerAllocation?.note) ? `<p class="dev-seed" data-testid="debug-alloc-note-${id}">${v2Esc(v2Pick(item.playerAllocation.discrepancyNote || item.playerAllocation.authoredNote || item.playerAllocation.note, lang))}</p>` : ''}
     ${debug ? `<p class="dev-seed" data-testid="debug-drill-${id}">${v2Esc(item.drillId || '')}</p>` : ''}
   </article>`;

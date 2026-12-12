@@ -1239,6 +1239,11 @@ function bind() {
     if (id === 'gk-inc' || id === 'gk-dec') { return; } // v1.2.1: GK is radiogroup chips, not stepper
     if (id === 'coach-inc') { state.request.coaches = Math.min(4, (state.request.coaches||1)+1); render(); return; }
     if (id === 'coach-dec') { state.request.coaches = Math.max(1, (state.request.coaches||1)-1); render(); return; }
+    if (tEl.hasAttribute('data-v2more')) { // v2.30: «פרטים נוספים» toggle (collapsed by default, no re-render)
+      const body = document.getElementById(tEl.getAttribute('aria-controls') || '');
+      if (body) { const open = body.hasAttribute('hidden'); if (open) body.removeAttribute('hidden'); else body.setAttribute('hidden', ''); tEl.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+      return;
+    }
     if (tEl.hasAttribute('data-v2time')) {
       if (state.readOnly || !state.session?.v2) return;
       rebalanceV2(state.session.v2, tEl.getAttribute('data-v2time'), Number(tEl.getAttribute('data-dir') || 1));

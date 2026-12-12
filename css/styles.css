@@ -549,3 +549,49 @@ bdi { unicode-bidi: isolate; }
   .diagram-area { break-inside: avoid; }
   .diagram-steps { break-inside: avoid; }
 }
+
+/* v2.30 — Oran's sharp drill card: diagram + «מהלך התרגיל» side by side (stacked on mobile), chips, collapsed «פרטים נוספים» */
+.v2-top { display: block; }
+.v2-top > .v2-top-diagram { min-width: 0; }
+.v2-flow { margin: var(--space-2) 0; padding: var(--space-2) var(--space-3); background: var(--color-chip); border-radius: var(--radius); }
+.v2-flow p { margin: 0; font-size: 15px; line-height: 1.5; }
+.v2-sec-h { margin: var(--space-3) 0 var(--space-1); font-size: 16px; }
+.v2-flow .v2-sec-h { margin-top: 0; }
+.v2-chips { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); list-style: none; margin: var(--space-2) 0; padding: 0; }
+.v2-chip { background: var(--color-chip); border: 1px solid #C9DDD0; border-radius: 999px; padding: 2px 10px; font-size: 13px; line-height: 1.5; max-width: 100%; overflow-wrap: anywhere; }
+.v2-rules { margin: 0; padding-inline-start: 1.2em; }
+.v2-rules li { margin-bottom: 4px; }
+.v2-more { margin-top: var(--space-3); border-top: 1px solid #DDD; padding-top: var(--space-2); }
+.v2-more-toggle { min-height: var(--touch); width: 100%; text-align: start; background: none; border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-2) var(--space-3); font: inherit; font-weight: 700; color: var(--color-primary-text); cursor: pointer; }
+.v2-more-toggle::before { content: '▸ '; }
+[dir="rtl"] .v2-more-toggle::before { content: '◂ '; }
+.v2-more-toggle[aria-expanded="true"]::before { content: '▾ '; }
+.v2-more-toggle:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.v2-more-body { margin-top: var(--space-2); }
+.v2-more-body[hidden] { display: none; }
+.v2-more-group ul { margin: 0 0 var(--space-2); padding-inline-start: 1.2em; }
+@media (min-width: 720px) {
+  .v2-top:not(.v2-top-solo) { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-3); align-items: start; }
+}
+@media print {
+  .v2-more { border-top: 0; margin-top: 1mm; padding-top: 0; }
+  .v2-more-body[hidden] { display: block !important; }
+  .v2-top:not(.v2-top-solo) { display: block; }
+  .v2-flow { background: none; padding: 0; margin: 1mm 0; }
+  .v2-chip { border: 1px solid #000; background: none; }
+}
+
+
+/* v2.30 — one-page field sheet: the glanceable card (flow, chips, 2 rule bullets, 2 points); «פרטים נוספים» stays for the full print */
+@media print {
+  body.print-sheet .v2-more, body.print-field .v2-more { display: none !important; }
+  body.print-sheet .v2-sec-h, body.print-field .v2-sec-h { font-size: 7.5pt; margin: 0.3mm 0 0; }
+  body.print-sheet .v2-flow, body.print-field .v2-flow { margin: 0.3mm 0; }
+  body.print-sheet .v2-flow p, body.print-field .v2-flow p { font-size: 7.5pt; line-height: 1.25; }
+  body.print-sheet .v2-rules li, body.print-field .v2-rules li { font-size: 7pt; margin: 0; }
+  body.print-sheet .v2-rules li:nth-child(n+3), body.print-field .v2-rules li:nth-child(n+3) { display: none !important; }
+}
+
+@media print {
+  body.print-sheet .v2-chips, body.print-field .v2-chips { display: none !important; }
+}

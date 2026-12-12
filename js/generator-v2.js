@@ -557,6 +557,7 @@ function buildItem(slot, d, item, ctx, minutes, transitionMin, isPtp) {
     drillId: d.id,
     organisation: org,
     authoredOrganisation: locStr(d.organisation) || locStr(item?.organisation) || undefined,
+    authoredRules: locStr(d.rules) || locStr(item?.rulesConstraints) || undefined, // v2.30 card: «ניקוד וחוקים» + «פרטים נוספים»
     flow,
     scoring: scoringFor(d, item, false),
     ...loss,
