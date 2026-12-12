@@ -235,11 +235,22 @@ async function bootChrome() {
 const FRESH_MS = 60000;
 const FRESH = `!window.__e2eOld && !!document.querySelector('[data-testid="create-plan-btn"]')`;
 
+let firstLoad = true;
 async function openApp(url) {
   // Mark the old document so we never mistake it for the freshly loaded one.
   try { await cdp.eval('window.__e2eOld = true'); } catch {}
-  await cdp.send('Page.navigate', { url });
-  await cdp.wait(FRESH, FRESH_MS);
+  // v2.29: the very first cold load (all test files in parallel) can stall before create-plan-btn renders.
+  // Retry the navigation once with a fresh full wait instead of failing the first test (harness only).
+  try {
+    await cdp.send('Page.navigate', { url });
+    await cdp.wait(FRESH, firstLoad ? FRESH_MS / 2 : FRESH_MS);
+  } catch (err) {
+    if (!firstLoad) throw err;
+    try { await cdp.eval('window.__e2eOld = true'); } catch {}
+    await cdp.send('Page.navigate', { url });
+    await cdp.wait(FRESH, FRESH_MS);
+  }
+  firstLoad = false;
   // Fresh in-memory + storage state, except the trial clock, and start in Hebrew.
   await cdp.eval(`(() => {
     try {

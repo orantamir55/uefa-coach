@@ -103,7 +103,6 @@ describe('never an empty plan when any named topic has content', () => {
   };
   it('mixed requests (an empty topic + a topic with content) get a plan with a note', () => {
     for (const [text, wave2Gate] of [
-      ['U9 md-3 session with pressing, 12 players, 60 minutes', 'preview'],
       ['U15 goalkeeper crosses and the counter-attack after we win it, 16 players and 2 keepers, 90 minutes', undefined],
       ['U10, 12 ילדים, פנדלים וגם 1 נגד 1 בהגנה, 60 דקות', 'preview'],
       ['U10, 12 ילדים, פנדלים וגם יתרון מספרי 3 נגד 2, 60 דקות', undefined],
@@ -113,6 +112,11 @@ describe('never an empty plan when any named topic has content', () => {
       assert.ok(s?.v2, `plan for «${text}»`);
       if (s.v2Topic) assert.ok(s.v2Topic.he && s.v2Topic.mode !== 'none', `note for «${text}»`);
     }
+  });
+  it('v2.29: md-3 at U9 is not applicable (captain): the clear not-applicable message, never a generic plan', () => {
+    const { session: s } = runPipeline('U9 md-3 session with pressing, 12 players, 60 minutes', { wave2Gate: 'preview' });
+    assert.ok(!s.v2 && s.noSessionYet && s.topicGap?.notApplicable, 'not-applicable message');
+    assert.ok(s.topicGap.message.he && s.topicGap.message.en);
   });
   it('property over the harsh bank: no plan only when no named topic has content', () => {
     const bad = [];

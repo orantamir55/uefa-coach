@@ -1518,7 +1518,7 @@
       "id": "pressure-cover-balance",
       "categoryId": "out-of-possession",
       "label": {
-        "he": "לחץ, כיסוי ואיזון",
+        "he": "לחץ, חיפוי ואיזון (יסודות הגנה)",
         "en": "Pressure, cover and balance"
       },
       "definition": {
@@ -1552,7 +1552,11 @@
           "יסודות הגנה",
           "יסודות ההגנה",
           "הגנה בסיסית",
-          "בסיס ההגנה"
+          "בסיס ההגנה",
+          "לחץ, כיסוי ואיזון",
+          "חיפוי",
+          "לחץ וחיפוי",
+          "חיפוי ואיזון"
         ],
         "en": [
           "pressure cover balance",

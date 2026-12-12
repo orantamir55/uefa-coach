@@ -54,12 +54,12 @@ describe('pass-in-dribble-in at U13+', () => {
     // U9–U12 rows stay in the denominator (their coverage is decided by the library, unchanged here)
     for (let a = 9; a <= 12; a++) assert.equal(isNotApplicable('pass-in-dribble-in', a), false, 'U' + a);
   });
-  it('the 6 pass-in U13–U18 + 2 throw-ins U9–U10 rows are excluded from the coverage denominator (800 -> 792)', () => {
+  it('the 6 pass-in U13–U18 + 2 throw-ins U9–U10 rows (+50 v2.29 rows) are excluded from the coverage denominator (800 -> 742)', () => {
     const subs = data.taxonomyIndex.categories.flatMap((c) => c.subIds || []);
     let total = 0;
     for (const sub of subs) for (const a of COVERAGE_AGES) if (!isNotApplicable(sub, a)) total++;
     assert.equal(subs.length * COVERAGE_AGES.length, 800);
-    assert.equal(total, 792);
+    assert.equal(total, 742);
     assert.equal(COVERAGE_AGES.filter((a) => isNotApplicable('pass-in-dribble-in', a)).length, 6);
     assert.equal(isNotApplicable('throw-ins', 15), false);
     assert.equal(COVERAGE_AGES.filter((a) => isNotApplicable('throw-ins', a)).length, 2);

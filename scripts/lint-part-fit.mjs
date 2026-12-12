@@ -93,7 +93,7 @@ const report = [
   `lint:part-fit templates ${tplErrs.length} violations`,
   `lint:part-fit sweep ${sweep.n} requests, ${sweep.noSession} no-session, ${sweep.errs.length} violations`,
   `uncovered topic×age: ${missing.length}`,
-  `coverage: ${missing.total - missing.length}/${missing.total} topic×age (excl. not-applicable pass-in-dribble-in U13–U18, throw-ins U9–U10)`,
+  `coverage: ${missing.total - missing.length}/${missing.total} topic×age (excl. not-applicable pass-in-dribble-in U13–U18, throw-ins U9–U10, position/unit U9–U12, MD/recovery U9–U10, MD-4..MD-2 U11–U12)`,
   missing.length ? `short list: ${missing.slice(0, 40).join('; ')}${missing.length > 40 ? ` … +${missing.length - 40} more` : ''}` : '',
   ...tplErrs.slice(0, 20),
   ...sweep.errs.slice(0, 20),

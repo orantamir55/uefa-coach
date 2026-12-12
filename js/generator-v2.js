@@ -13,7 +13,7 @@ import { allocatePlayers, allocate, allocateRelaxed, shapeLabel, formatLabelFor 
 import { syncDiagramPlayers, inclusiveGameShape, hashSeed, generateSession } from './generator.js';
 import { syncV2Diagram } from './diagram-sync.js';
 import { isElevenGameDrill } from './drill-ids.js';
-import { drillFitsPart, isFullPitchEleven, noSessionResult, isNoSession, NO_SESSION_YET, setPartTags, getPartTags, isTopicNotApplicable } from './part-fit.js';
+import { drillFitsPart, isFullPitchEleven, noSessionResult, isNoSession, NO_SESSION_YET, NOT_APPLICABLE_MSG, setPartTags, getPartTags, isTopicNotApplicable } from './part-fit.js';
 import { RELEASE_CONFIG, PREVIEW_LABEL } from './release-config.js';
 import { DEFAULT_OBJECTIVE_NOTE } from './request-merge.js';
 import { taxonomyLabel, isContrastiveSub, contrastiveFamily, parentContentNote, CAT_TO_MOMENT, getTaxonomyIndex, getTaxonomyTags } from './taxonomy.js';
@@ -1460,14 +1460,17 @@ export function attachV2Doc(s, { drillsDoc, templatesDoc }, opts = {}) {
   const hard = gateMode === 'hard';
   let topic = null;
   let buildReq = req;
-  if (youth && hard) {
+  // v2.29: a topic that is not trained at this age is never answered with a nearest/pool plan: a co-named topic with
+  // content is used (honest note), otherwise the clear not-applicable message below. The topic stays in the menu.
+  const naWanted = !!(wanted && isTopicNotApplicable(wanted, req.ageYears));
+  if (youth && hard && !naWanted) {
     const g = gatedYouthTopic(req, r, wanted, emptySub, library, templatesDoc);
     if (g) { topic = g.topic; buildReq = g.buildReq; }
   } else {
     // Oran's approved session-001 is THE plan for its own topic below U13 (also when the wave-2 gate is open).
-    const oranFirst = youth && wanted && !coNamed ? gatedYouthTopic(req, r, wanted, emptySub, library, templatesDoc) : null;
+    const oranFirst = !naWanted && youth && wanted && !coNamed ? gatedYouthTopic(req, r, wanted, emptySub, library, templatesDoc) : null;
     const oranTopic = oranFirst && oranFirst.topic.mode === 'topic' ? oranFirst : null;
-    if (oranTopic) { topic = oranTopic.topic; buildReq = oranTopic.buildReq; } else topic = resolveV2Topic(req, library, { wanted, coNamed, emptySub });
+    if (oranTopic) { topic = oranTopic.topic; buildReq = oranTopic.buildReq; } else topic = naWanted ? null : resolveV2Topic(req, library, { wanted, coNamed, emptySub });
     // The chosen topic has content and the coach ALSO named a sibling with no drills at all («לחץ, כיסוי ואיזון
     // וגם לחיצה גבוהה»): say so — a co-named plan whose every block is the chosen topic.
     if (!oranTopic && topic && topic.mode === 'topic' && wanted && !coNamed) {
@@ -1486,6 +1489,7 @@ export function attachV2Doc(s, { drillsDoc, templatesDoc }, opts = {}) {
       const isCat = new Set((idx.categories || []).map((x) => x.id));
       for (const alt of r.taxonomyAlternates || []) {
         if (alt === wanted || alt === emptySub) continue;
+        if (isTopicNotApplicable(alt, req.ageYears)) continue;
         if (wanted && oppositeTopics(wanted, alt)) continue;
         // A goalkeeper-subject request never leaves the goalkeeper family through an alternate.
         if (r.taxonomySubject && (subParent.get(alt) || alt) !== r.taxonomySubject) continue;
@@ -1502,6 +1506,14 @@ export function attachV2Doc(s, { drillsDoc, templatesDoc }, opts = {}) {
       }
     }
   }
+  if (!topic && naWanted) {
+    const n = { mode: 'part-fit', ...NOT_APPLICABLE_MSG };
+    s.v2 = null;
+    s.v2Topic = n;
+    s.noSessionYet = true;
+    s.topicGap = { categoryId: main, subCategoryId: wanted, message: { he: n.he, en: n.en }, chips: [], noPlan: true, reason: 'part-fit', notApplicable: true };
+    return s;
+  }
   let v2 = null;
   if (topic) {
     try { v2 = buildSessionV2(buildReq, { drillsDoc, templatesDoc }, { seed: s.seed, topic, wanted: buildReq.taxonomySubCategory ?? wanted }); } catch (err) { v2 = null; }
@@ -1514,11 +1526,11 @@ export function attachV2Doc(s, { drillsDoc, templatesDoc }, opts = {}) {
   // A subject family (the goalkeeper) is kept when its drills can fill every block; otherwise the nearest plan below.
   if (v2 && r.taxonomySubject && v2.taxonomy?.mainCategory !== r.taxonomySubject) v2 = null;
   if (v2 && v2.noSession) {
-    const n = { mode: 'part-fit', ...NO_SESSION_YET };
+    const n = { mode: 'part-fit', ...NO_SESSION_YET, ...(v2.reason === 'not-applicable' && v2.message ? v2.message : {}) }; // v2.29: clear not-applicable text
     s.v2 = null;
     s.v2Topic = n;
     s.noSessionYet = true;
-    s.topicGap = { categoryId: main, subCategoryId: wanted || emptySub || null, message: { he: n.he, en: n.en }, chips: [], noPlan: true, reason: 'part-fit' };
+    s.topicGap = { categoryId: main, subCategoryId: wanted || emptySub || null, message: { he: n.he, en: n.en }, chips: [], noPlan: true, reason: 'part-fit', notApplicable: v2.reason === 'not-applicable' };
     return s;
   }
   // v2.4 binding rule: NEVER a message without a session. Widen step by step (resolveV2Fallback) until a full plan exists.

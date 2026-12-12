@@ -28,6 +28,10 @@ const HEB = /[\u0590-\u05FF]/;
 /** One-line switch: add 'rest-defence' or 'cut-back' here to skip them again in apply and lint. */
 export const DEFERRED_IDS = [];
 
+/** v2.29: exact display strings Oran approved himself (owner decision overrides a glossary swap). Skipped by apply and lint.
+ *  «חיפוי» stays banned everywhere else (swap to «כיסוי»). */
+export const OWNER_APPROVED_EXACT = new Set(['לחץ, חיפוי ואיזון (יסודות הגנה)']);
+
 export function deferredEntries(glossary) {
   const doc = glossary || loadGlossary();
   return (doc.terms || []).filter((term) => DEFERRED_IDS.includes(term.id)).map((term) => ({
@@ -151,7 +155,7 @@ export function deferredPatterns() {
 
 export function walkStrings(obj, path, acc, { skipKeys = true } = {}) {
   if (typeof obj === 'string') {
-    if (HEB.test(obj)) acc.push({ path, text: obj });
+    if (HEB.test(obj) && !OWNER_APPROVED_EXACT.has(obj)) acc.push({ path, text: obj });
     return;
   }
   if (Array.isArray(obj)) {
@@ -168,7 +172,7 @@ export function walkStrings(obj, path, acc, { skipKeys = true } = {}) {
 
 function applyInObject(obj, path, ctx) {
   if (typeof obj === 'string') {
-    if (!HEB.test(obj)) return obj;
+    if (!HEB.test(obj) || OWNER_APPROVED_EXACT.has(obj)) return obj;
     const { text, replacements, manual } = applyToString(obj, { path, isTitle: isTitleField(path), ...ctx });
     ctx.replacements.push(...replacements.map((r) => ({ ...r, path, file: ctx.file, area: ctx.area })));
     ctx.manual.push(...manual.map((m) => ({ ...m, path, file: ctx.file, area: ctx.area })));
