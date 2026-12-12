@@ -72,6 +72,12 @@ export function filterByPart(drills, part, { youth } = {}) {
   return (drills || []).filter((d) => drillFitsPart(d, part, { youth }));
 }
 
+/** v2.28: topic x age rows that do not exist by definition (mirror of scripts/lib/coverage-matrix.mjs NOT_APPLICABLE).
+ *  The topic stays in the menu; a request at such an age gets the "no such session yet" message and the topic's drills
+ *  are never pulled for that age. pass-in-dribble-in: U13+ (11v11 has throw-ins). throw-ins: U9-U10 (pass-in/dribble-in format). */
+export const NOT_APPLICABLE_TOPIC_AGE = { 'pass-in-dribble-in': (age) => age >= 13, 'throw-ins': (age) => age <= 10 };
+export function isTopicNotApplicable(sub, ageYears) { return !!(sub && NOT_APPLICABLE_TOPIC_AGE[sub]?.(Number(ageYears))); }
+
 export function noSessionResult(reason = 'part-fit') {
   return { noSession: true, reason, message: { ...NO_SESSION_YET } };
 }

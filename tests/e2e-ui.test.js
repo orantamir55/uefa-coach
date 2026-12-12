@@ -231,13 +231,15 @@ async function bootChrome() {
   });
 }
 
+// v2.28: cold first load of index.html under the parallel full suite (larger library) can exceed 25 s; harness wait only, no assertion changed
+const FRESH_MS = 60000;
 const FRESH = `!window.__e2eOld && !!document.querySelector('[data-testid="create-plan-btn"]')`;
 
 async function openApp(url) {
   // Mark the old document so we never mistake it for the freshly loaded one.
   try { await cdp.eval('window.__e2eOld = true'); } catch {}
   await cdp.send('Page.navigate', { url });
-  await cdp.wait(FRESH, 25000);
+  await cdp.wait(FRESH, FRESH_MS);
   // Fresh in-memory + storage state, except the trial clock, and start in Hebrew.
   await cdp.eval(`(() => {
     try {
@@ -248,7 +250,7 @@ async function openApp(url) {
   })()`);
   await cdp.eval('window.__e2eOld = true');
   await cdp.send('Page.reload', { ignoreCache: true });
-  await cdp.wait(FRESH, 25000);
+  await cdp.wait(FRESH, FRESH_MS);
   const label = await cdp.textOf('lang-switch');
   if (/עברית|Hebrew/i.test((label || '').trim())) {
     await cdp.click('lang-switch');

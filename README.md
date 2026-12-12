@@ -6,12 +6,12 @@
 
 **האתר:** https://orantamir55.github.io/uefa-coach/
 
-הגרסה הנוכחית היא **v2.27**, ובה 447 תרגילים.
+הגרסה הנוכחית היא **v2.28**, ובה 510 תרגילים.
 
 ## UEFA Trainer
 
 A session planner for football coaches: drills, diagrams, and print-ready sessions. Open the link on a phone and add it to the home screen.
 
-Current release: **v2.27** (447 drills).
+Current release: **v2.28** (510 drills).
 
 Pages: https://orantamir55.github.io/uefa-coach/

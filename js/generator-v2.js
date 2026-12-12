@@ -13,7 +13,7 @@ import { allocatePlayers, allocate, allocateRelaxed, shapeLabel, formatLabelFor 
 import { syncDiagramPlayers, inclusiveGameShape, hashSeed, generateSession } from './generator.js';
 import { syncV2Diagram } from './diagram-sync.js';
 import { isElevenGameDrill } from './drill-ids.js';
-import { drillFitsPart, isFullPitchEleven, noSessionResult, isNoSession, NO_SESSION_YET, setPartTags, getPartTags } from './part-fit.js';
+import { drillFitsPart, isFullPitchEleven, noSessionResult, isNoSession, NO_SESSION_YET, setPartTags, getPartTags, isTopicNotApplicable } from './part-fit.js';
 import { RELEASE_CONFIG, PREVIEW_LABEL } from './release-config.js';
 import { DEFAULT_OBJECTIVE_NOTE } from './request-merge.js';
 import { taxonomyLabel, isContrastiveSub, contrastiveFamily, parentContentNote, CAT_TO_MOMENT, getTaxonomyIndex, getTaxonomyTags } from './taxonomy.js';
@@ -889,10 +889,11 @@ export function wholeTemplateFor(templates, library, { youth, band, main, sub, t
 export function buildSessionV2(request, { drillsDoc, templatesDoc }, opts = {}) {
   const aliases = templatesDoc?._templateIdAliases || {};
   if (request?.templateId && aliases[request.templateId]) request = { ...request, templateId: aliases[request.templateId] };
-  const library = v2List(drillsDoc, 'drills').filter((d) => d && d.slotRole && d.taxonomy?.mainCategory);
+  const ageYears = Number(request.ageYears) || 12;
+  // v2.28: drills of a topic that is not applicable at this age (throw-ins U9-U10, pass-in-dribble-in U13+) are never pulled
+  const library = v2List(drillsDoc, 'drills').filter((d) => d && d.slotRole && d.taxonomy?.mainCategory && !isTopicNotApplicable(d.taxonomy?.subCategory, ageYears));
   const templates = v2List(templatesDoc, 'templates', 'sessionTemplates');
   const authored = authoredIndex(templates);
-  const ageYears = Number(request.ageYears) || 12;
   const youth = ageYears <= 12;
   const band = ageBandFor(ageYears);
   const slots = youth ? PTP_SLOTS : PART_SLOTS;
@@ -903,6 +904,7 @@ export function buildSessionV2(request, { drillsDoc, templatesDoc }, opts = {}) 
   const seed = opts.seed ?? 1;
   const rng = v2Rng(hashSeed(`${seed}|v2`));
   const wantedSub = opts.wanted !== undefined ? opts.wanted : (request.taxonomySubCategory || request.requestedSubCategory || null);
+  if (wantedSub && isTopicNotApplicable(wantedSub, ageYears)) return noSessionResult('not-applicable'); // v2.28: topic stays in the menu
   let topic = opts.topic || resolveV2Topic({ ...request, ageYears }, library, { wanted: wantedSub, coNamed: !!opts.coNamed, emptySub: opts.emptySub || null });
   if (!topic) {
     const oranTplEarly = templates.find((t) => t.id === ORAN_ID);
