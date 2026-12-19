@@ -1,5 +1,5 @@
-/* v2.30 offline cache — relative paths only, safe for a GitHub Pages subpath */
-const CACHE = "iman-mutam-v2.30";
+/* v2.31 offline cache — relative paths only, safe for a GitHub Pages subpath */
+const CACHE = "iman-mutam-v2.31";
 const ASSETS = ["./","./index.html","./version.json","./manifest.webmanifest","./icon-192.png","./icon-512.png","./apple-touch-icon.png","./sw.js"];
 
 function isNetworkFirst(url) {

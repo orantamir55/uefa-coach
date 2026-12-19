@@ -29,8 +29,34 @@ const HEB = /[\u0590-\u05FF]/;
 export const DEFERRED_IDS = [];
 
 /** v2.29: exact display strings Oran approved himself (owner decision overrides a glossary swap). Skipped by apply and lint.
- *  «חיפוי» stays banned everywhere else (swap to «כיסוי»). */
+ *  v2.31 (captain, following Oran's approved sample drills of 12.12): «חיפוי» / «מחפה» are allowed where they mean
+ *  defensive cover (pressure, cover and balance), including prefixed forms. An occurrence is treated as unrelated
+ *  (still banned / swapped to «כיסוי») only when a non-defensive cue sits right next to it (see COVER_UNRELATED_CUE). */
 export const OWNER_APPROVED_EXACT = new Set(['לחץ, חיפוי ואיזון (יסודות הגנה)']);
+
+/** Non-defensive senses of «חיפוי» (building cladding / covering a surface or a topic). */
+const COVER_UNRELATED_CUE = /(?:קיר|קירות|גג|גגות|חזית|אבן|עץ|אלומיניום|ריצוף|בניין|מבנה הקיר|נושא|נושאים)/;
+
+/** True when the «חיפוי» occurrence at [start, end) means defensive cover. */
+export function isDefensiveCoverUse(text, start, end) {
+  const before = text.slice(Math.max(0, start - 24), start).split(/\s+/).filter(Boolean).slice(-2).join(' ');
+  const after = text.slice(end, end + 24).split(/\s+/).filter(Boolean).slice(0, 2).join(' ');
+  // Captain follow-up (v2.31): «צל החיפוי» = "cover shadow", not the defensive-cover role.
+  if (/(?:^|\s)[והבלמשכ]{0,2}צל$/.test(before)) return false;
+  return !(COVER_UNRELATED_CUE.test(before) || COVER_UNRELATED_CUE.test(after));
+}
+
+/** Replace every defensive-cover «חיפוי» with a placeholder-free marker check: returns text with those kept. */
+function swapCoverExceptDefensive(s, record) {
+  return s.replace(/חיפוי/g, (m, off) => {
+    // word start: walk back over attached prefix letters
+    let st = off;
+    while (st > 0 && /[והבלמשכ]/.test(s[st - 1]) && (st - 1 === 0 || !/[\u0590-\u05FF]/.test(s[st - 2]))) st--;
+    if (isDefensiveCoverUse(s, st, off + m.length)) return m;
+    record('חיפוי', m, 'כיסוי');
+    return 'כיסוי';
+  });
+}
 
 export function deferredEntries(glossary) {
   const doc = glossary || loadGlossary();
@@ -235,7 +261,7 @@ export function applyToString(input, { path = '', isTitle = false } = {}) {
   swap(/לחיצה גבוהה/g, 'לחץ גבוה', 'לחיצה גבוהה');
   swap(/רונדו מעברי(?!ם)/g, 'רונדו מעברים', 'רונדו מעברי');
   swap(/בנייה מהר/g, 'בניית משחק מאחור', 'בנייה מהר');
-  swap(/חיפוי/g, 'כיסוי', 'חיפוי');
+  s = swapCoverExceptDefensive(s, record); // v2.31: defensive-cover «חיפוי» is kept
 
   if (isTitle) {
     swap(/קאונטר[-\s]?פרס/g, 'לחץ מיידי אחרי איבוד', 'קאונטר-פרס');
@@ -370,6 +396,12 @@ export function collectHits(text, path, banned) {
       const after = text[m.index + m[0].length];
       // «רונדו מעברי» must not flag the approved «רונדו מעברים».
       if (after && /[\u0590-\u05FF]/.test(after)) continue;
+      // v2.31: «חיפוי» meaning defensive cover is allowed (prefixed forms included).
+      if (b.form === 'חיפוי') {
+        let st = m.index;
+        while (st > 0 && /[והבלמשכ]/.test(text[st - 1]) && (st - 1 === 0 || !/[\u0590-\u05FF]/.test(text[st - 2]))) st--;
+        if (isDefensiveCoverUse(text, st, m.index + m[0].length)) continue;
+      }
       hits.push({
         form: b.form,
         titlesOnly: b.titlesOnly,
