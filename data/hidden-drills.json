@@ -547,7 +547,34 @@
     "drill-u9-pcb-t1-4v3-triangle-shield",
     "drill-u11-pcb-p4-6v6-plus-2gk-protect-the-corridor",
     "drill-u15-cmp-prac-6v4-plus-gk-slide-across-three-lanes",
-    "drill-u17-mb-fg-11v11-protect-the-middle-block"
+    "drill-u17-mb-fg-11v11-protect-the-middle-block",
+    "drill-u9-fin-p1-3v3-plus-1-shoot-through-the-middle-goal",
+    "drill-u9-fin-t2-4v2-plus-gk-second-ball-ready",
+    "drill-u11-wide-t3-6v6-plus-2-cut-it-back-from-the-lane",
+    "drill-u11-cc-p4-6v6-plus-2gk-ball-first-then-the-runner",
+    "drill-u14-fin-act-4v4-plus-2-plus-gk-bounce-and-shoot",
+    "drill-u15-cc-main-9v9-plus-2gk-slip-pass-from-the-half-space",
+    "drill-u17-crs-fg-11v11-three-in-the-box",
+    "drill-u9-ca-p2-3v3-plus-1-the-shooter-runs-home",
+    "drill-u9-pf-p3-6v6-plus-2gk-find-the-outlet",
+    "drill-u11-cp-t1-4v3-lock-the-exits",
+    "drill-u15-rst-act-6v4-plus-gk-two-anchors-behind-the-attack",
+    "drill-u17-ca-prac-5v5-plus-gk-break-in-three-lanes",
+    "drill-u14-pf-main-9v9-plus-2gk-quick-start-from-the-ball-cones",
+    "drill-u15-sec-fg-11v11-out-of-the-crowded-lane",
+    "drill-u9-dri-t1-3v3-plus-1-a-new-gate-every-time",
+    "drill-u9-sho-p4-6v6-plus-2gk-the-other-foot",
+    "drill-u11-pas-p3-6v6-plus-2gk-skip-the-middle-band",
+    "drill-u14-sho-prac-5v5-plus-gk-shoot-across-the-goal",
+    "drill-u15-btg-act-5v5-plus-gk-win-the-turn-box",
+    "drill-u17-par-main-9v9-plus-2gk-two-touches-in-the-quick-band",
+    "drill-u9-dfd-t3-6v6-plus-2-chase-back-and-win-it",
+    "drill-u11-lb-p2-3v3-plus-1-be-patient-near-your-goal",
+    "drill-u11-box-t2-3v3-plus-gk-out-through-the-side-door",
+    "drill-u14-dfd-fg-11v11-do-not-let-him-turn",
+    "drill-u15-box-prac-6v4-plus-gk-first-to-the-delivery",
+    "drill-u17-lb-prac-10v10-plus-2gk-no-shot-against-the-block",
+    "drill-u17-cmp-fg-11v11-screen-the-space-in-front-of-the-area"
   ],
   "shownOnlyMeta": {
     "source": "/workspace/soccer-trainer/docs/hebrew-clear-b1d-review.md#רשימת-סטטוס-לגרסה-v2.6",
@@ -1207,6 +1234,15 @@
       "date": "2026-12-05",
       "release": "v2.19",
       "gate": "lint:counts"
+    },
+    {
+      "id": "drill-u11-rec-p1-5v2-first-touch-over-the-line",
+      "replacedBy": null,
+      "onHidden": "hide",
+      "reason": "v2.32: hidden, not rewritten. B16 r1 drill (ageBands U11-U12) makes U9-U10 receiving-and-first-touch plans pick the shared technique-pool P1 drill-u9-tec-p1-3v3-open-receive (passing-and-receiving) instead of the topic P1; tests/v222-technique-p1-topic-tie.test.js fails. Without this drill the U9-U10 P1 is drill-u11-rec-p1-5v2-two-balls-touch-into-space again.",
+      "date": "2026-12-24",
+      "release": "v2.32",
+      "gate": "npm test (v222-technique-p1-topic-tie)"
     }
   ],
   "hiddenTemplates": [
