@@ -18,7 +18,7 @@ const EN_NO_POINTS = new Set(['drill-u9-body-p1-3v3-plus-1n-stop-get-side']);
 const END = /[.!?…:)"'»”]$/;
 
 describe('v2.30 drill card model: every shown drill, HE + EN', () => {
-  it('covers all 627 shown drills (599 + 28 new B18 r1)', () => assert.equal(shownDrills.length, 627));
+  it('covers all 655 shown drills (627 + 28 new B19 r1)', () => assert.equal(shownDrills.length, 655));
   for (const lang of LANGS) {
     it(`${lang}: «מהלך התרגיל» is 1–3 whole live sentences with no setup/boilerplate`, () => {
       let two = 0;
