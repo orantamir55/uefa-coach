@@ -820,7 +820,34 @@
     "drill-u14-pos-fg-11v11-the-midfield-triangle-moves-the-ball",
     "drill-u15-mdp1-fg-11v11-calm-tempo-the-day-after",
     "drill-u17-pos-prac-6v4-plus-gk-the-striker-runs-across-the-defender",
-    "drill-u15-thr-act-5v5-plus-gk-throw-in-to-the-free-player"
+    "drill-u15-thr-act-5v5-plus-gk-throw-in-to-the-free-player",
+    "drill-u9-swi-p1-5v2-pull-them-over-and-change-sides",
+    "drill-u9-bup-t3-6v6-plus-2-pass-out-past-the-first-presser",
+    "drill-u11-gks-p4-6v6-plus-2gk-catch-it-and-throw-to-a-free-teammate",
+    "drill-u14-bup-act-5v5-plus-gk-play-out-to-the-free-side",
+    "drill-u17-bup-main-9v9-plus-2gk-break-the-press-through-midfield",
+    "drill-u17-crs-fg-11v11-the-cross-to-the-far-post",
+    "drill-u9-pcb-p2-3v3-plus-1-one-presses-one-covers",
+    "drill-u9-cta-p3-6v6-plus-2gk-first-pass-forward-after-winning-it",
+    "drill-u11-bup-t1-4v3-find-the-free-midfielder",
+    "drill-u11-d11-t2-4v2-plus-gk-show-the-attacker-outside",
+    "drill-u14-crs-prac-6v4-plus-gk-overlap-and-cross-from-the-side",
+    "drill-u15-cut-main-9v9-plus-2gk-cut-back-to-the-edge-of-the-area",
+    "drill-u17-box-act-5v5-plus-gk-protect-the-middle-of-the-area",
+    "drill-u9-ron-t1-4v3-move-after-every-pass",
+    "drill-u9-wid-t2-4v3-run-past-outside-and-pass-back",
+    "drill-u9-fin-p4-6v6-plus-2gk-pass-back-from-the-end-line",
+    "drill-u11-box-p2-3v3-plus-1-clear-the-low-ball-from-the-side",
+    "drill-u14-pcb-main-9v9-plus-2gk-press-cover-and-balance",
+    "drill-u15-crs-act-5v5-plus-gk-defend-the-cross-at-the-near-post",
+    "drill-u17-wid-prac-6v4-plus-gk-underlap-inside-the-winger",
+    "drill-u11-ron-p1-5v2-win-it-and-pass-out-of-the-middle",
+    "drill-u11-pcb-t3-6v6-plus-2-shift-across-with-the-ball",
+    "drill-u11-wid-p3-6v6-plus-2gk-run-inside-the-wide-player",
+    "drill-u14-cp-fg-11v11-win-it-back-near-the-ball",
+    "drill-u15-swi-fg-11v11-switch-to-the-free-wide-lane",
+    "drill-u17-gkk-prac-6v4-plus-gk-catch-the-ball-and-start-the-counter",
+    "drill-u15-ron-act-5v5-plus-gk-play-away-from-the-nearest-presser"
   ],
   "shownOnlyMeta": {
     "source": "/workspace/soccer-trainer/docs/hebrew-clear-b1d-review.md#רשימת-סטטוס-לגרסה-v2.6",
@@ -1543,6 +1570,15 @@
       "date": "2026-12-24",
       "release": "v2.37",
       "gate": "npm test (coach-v5 M5)"
+    },
+    {
+      "id": "drill-u15-swi-prac-6v4-plus-gk-draw-them-in-and-switch-to-the-far-side",
+      "replacedBy": null,
+      "onHidden": "hide",
+      "reason": "v2.42: hidden, not rewritten. B26 r1 drill (practice, 6v4+GK, U15 switching play). With B26 merged, tests/harsh-requests.test.js fails: gap-nat-12 «switching play, U14 16 players» puts this drill in play-2 and returns a switching-play plan with no honest gap notice (silent-fallback, gap-message-missing-label); topic-c20 «switching play to the weak side, U15 16 players» likewise lacks the honest notice; and the co-named case «U14 switching play in possession with numerical overload, 16 players» uses wide-play activation drill-u14-wide-act-4v4-width. Also, the U13 20+2 in-possession plan (seed 42) puts the older drill-u14-sw-prac-10v10-plus-2gk-the-long-pass-to-the-far-side in whole-1, whose name stays 10v10+2GK after fewer-players 20+2 to 12, so tests/coach-v5.test.js M5 fails (expects 6 v 6). Hiding this single drill fixes all four; other single B26 hides tested do not fix the harsh failures.",
+      "date": "2026-12-24",
+      "release": "v2.42",
+      "gate": "npm test (harsh-requests, coach-v5 M5)"
     }
   ],
   "hiddenTemplates": [
