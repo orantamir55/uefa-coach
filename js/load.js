@@ -8,9 +8,28 @@ export async function loadJson(path) {
     const key = inlineKeyFromPath(path);
     if (key && globalThis.__INLINE_DATA__[key] != null) return globalThis.__INLINE_DATA__[key];
   }
-  const res = await fetch(path);
-  if (!res.ok) throw new Error(`Failed to load ${path}: ${res.status}`);
-  return res.json();
+  // First visit: the service worker takes control and reloads the page once; that reload can abort a
+  // large in-flight data fetch (drills.json passed 23.5 MB with B24), and the body read then rejects
+  // with TypeError: Failed to fetch. Retry a few times; HTTP errors are not retried.
+  let lastErr;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (attempt) await new Promise((r) => setTimeout(r, 250 * attempt));
+    let res;
+    try {
+      res = await fetch(path);
+    } catch (err) {
+      lastErr = err;
+      continue;
+    }
+    if (!res.ok) throw new Error(`Failed to load ${path}: ${res.status}`);
+    try {
+      return await res.json();
+    } catch (err) {
+      if (!(err instanceof TypeError)) throw err;
+      lastErr = err;
+    }
+  }
+  throw lastErr;
 }
 
 function inlineKeyFromPath(path) {
