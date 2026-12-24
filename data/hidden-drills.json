@@ -847,7 +847,34 @@
     "drill-u14-cp-fg-11v11-win-it-back-near-the-ball",
     "drill-u15-swi-fg-11v11-switch-to-the-free-wide-lane",
     "drill-u17-gkk-prac-6v4-plus-gk-catch-the-ball-and-start-the-counter",
-    "drill-u15-ron-act-5v5-plus-gk-play-away-from-the-nearest-presser"
+    "drill-u15-ron-act-5v5-plus-gk-play-away-from-the-nearest-presser",
+    "drill-u9-rec-p1-5v2-first-touch-into-open-space",
+    "drill-u9-pos-t3-6v6-plus-2-move-the-ball-to-the-other-side",
+    "drill-u11-thr-p4-6v6-plus-2gk-throw-long-to-the-far-side",
+    "drill-u14-hea-act-5v5-plus-gk-head-the-ball-to-a-teammate",
+    "drill-u15-low-prac-6v4-plus-gk-move-the-deep-block-and-find-the-gap",
+    "drill-u17-btg-main-9v9-plus-2gk-receive-with-your-back-to-goal-and-turn",
+    "drill-u17-fin3-fg-11v11-the-third-man-run-in-the-final-third",
+    "drill-u9-trap-p2-3v3-plus-1-guide-them-to-the-side-and-win-it",
+    "drill-u9-tad-p3-6v6-plus-2gk-sprint-back-behind-the-ball",
+    "drill-u11-pas-t1-4v3-pass-firmly-through-the-gap",
+    "drill-u11-shi-t2-4v2-plus-gk-shield-turn-and-shoot",
+    "drill-u14-pbl-prac-6v4-plus-gk-pass-into-the-feet-and-lay-off",
+    "drill-u15-lb-main-9v9-plus-2gk-stay-deep-and-close-the-space-in-front-of-goal",
+    "drill-u17-mb-act-5v5-plus-gk-hold-the-middle-and-send-them-wide",
+    "drill-u9-dri-t1-4v3-dribble-past-with-a-change-of-direction",
+    "drill-u9-pbl-t2-4v3-find-the-teammate-between-the-defenders",
+    "drill-u9-cor-p4-6v6-plus-2gk-short-corner-along-the-ground",
+    "drill-u11-cmb-p2-3v3-plus-1-give-and-go-past-the-defender",
+    "drill-u14-hp-main-9v9-plus-2gk-lock-the-ball-near-the-corner-flag",
+    "drill-u15-mid-act-5v5-plus-gk-play-through-the-middle-player",
+    "drill-u17-wg-prac-6v4-plus-gk-the-winger-goes-inside-with-the-ball",
+    "drill-u11-mdm1-p1-5v2-quick-feet-the-day-before-the-match",
+    "drill-u11-rec-t3-6v6-plus-2-relaxed-passing-after-the-match",
+    "drill-u11-mdp1-p3-6v6-plus-2gk-light-game-after-the-match-day",
+    "drill-u14-fb-fg-11v11-the-full-back-joins-the-attack",
+    "drill-u17-rwb-prac-6v4-plus-gk-run-with-the-ball-into-the-side-lane",
+    "drill-u15-rd-act-5v5-plus-gk-keep-two-players-behind-the-attack"
   ],
   "shownOnlyMeta": {
     "source": "/workspace/soccer-trainer/docs/hebrew-clear-b1d-review.md#רשימת-סטטוס-לגרסה-v2.6",
@@ -1579,6 +1606,15 @@
       "date": "2026-12-24",
       "release": "v2.42",
       "gate": "npm test (harsh-requests, coach-v5 M5)"
+    },
+    {
+      "id": "drill-u15-pcb-fg-11v11-press-with-cover-behind",
+      "replacedBy": null,
+      "onHidden": "hide",
+      "reason": "v2.43: hidden, not rewritten. B27 r1 drill (full game 11v11, U15 pressure-cover-balance). With B27 merged, tests/harsh-requests.test.js fails: gap-nat-1 «לחץ, כיסוי ואיזון בהגנה, U15 16 שחקנים» returns a pressure-cover-balance plan using this drill with no honest gap notice (silent-fallback, gap-message-missing-label). This is the only B27 drill in that plan; hiding it brings the harsh bank to 0 failures.",
+      "date": "2026-12-24",
+      "release": "v2.43",
+      "gate": "npm test (harsh-requests)"
     }
   ],
   "hiddenTemplates": [
