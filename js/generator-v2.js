@@ -929,7 +929,7 @@ export function buildSessionV2(request, { drillsDoc, templatesDoc }, opts = {}) 
   const oranMode = youth && !!oranTpl && sub === oranTpl.taxonomy?.subCategory && main === oranTpl.taxonomy?.mainCategory
     && (band === 'U11-U12' || (wantedSub === oranTpl.taxonomy?.subCategory));
 
-  const ctx = { total, goalkeepers, main, sub, band, youth, rng, oran: oranMode, preferPop: !youth && !full, allow: topic.knobs?.anyMain ? () => true : allowFor(topic.allowMode, main, sub, topic.avoid || null), maxAgeDist: topic.knobs?.maxAgeDist ?? V2_MAX_AGE_DIST, relaxAlloc: !!topic.knobs?.relaxAlloc, anyMain: !!topic.knobs?.anyMain };
+  const ctx = { total, goalkeepers, main, sub, band, youth, rng, oran: oranMode, preferPop: !youth && !full, allow: topic.knobs?.anyMain ? () => true : allowFor(topic.allowMode, main, sub, topic.avoid || null, youth), maxAgeDist: topic.knobs?.maxAgeDist ?? V2_MAX_AGE_DIST, relaxAlloc: !!topic.knobs?.relaxAlloc, anyMain: !!topic.knobs?.anyMain };
   let picks;
   if (oranMode) {
     picks = {};
