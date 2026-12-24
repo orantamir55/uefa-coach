@@ -681,7 +681,34 @@
     "drill-u11-swp-p4-6v6-plus-2gk-the-goalkeeper-comes-out",
     "drill-u15-cdf-main-9v9-plus-2gk-ten-seconds-after-the-corner",
     "drill-u15-org-fg-11v11-the-goalkeeper-calls-the-line-up",
-    "drill-u17-fkd-fg-11v11-hold-the-line-at-the-free-kick"
+    "drill-u17-fkd-fg-11v11-hold-the-line-at-the-free-kick",
+    "drill-u9-shi-p1-3v3-plus-1-roll-away-from-the-player-behind-you",
+    "drill-u9-fin-t2-4v2-plus-gk-dribble-past-the-last-one",
+    "drill-u11-dri-p1-3v3-plus-1-fake-the-pass-and-go",
+    "drill-u11-pas-t3-6v6-plus-2-the-last-pass-with-one-touch",
+    "drill-u14-rec-act-5v5-plus-gk-first-touch-with-the-outside-of-the-foot",
+    "drill-u15-fin-prac-6v4-plus-gk-shoot-with-the-foot-away-from-the-defender",
+    "drill-u17-pas-main-9v9-plus-2gk-show-the-side-and-get-it-there",
+    "drill-u9-pbl-p2-3v3-plus-1-over-the-bridge",
+    "drill-u9-ovl-p3-6v6-plus-2gk-pass-and-come-along",
+    "drill-u11-wid-p2-3v3-plus-1-out-wide-and-low-inside",
+    "drill-u17-sw-act-5v5-plus-gk-the-diagonal-pass-to-another-lane",
+    "drill-u15-wid-main-9v9-plus-2gk-three-players-in-the-side-lane",
+    "drill-u14-pt-fg-11v11-five-calm-passes-then-attack-fast",
+    "drill-u9-dfd-t1-3v3-plus-1-the-side-line-helps-you",
+    "drill-u9-pcb-t3-6v6-plus-2-call-ball-and-call-help",
+    "drill-u11-dfd-t1-4v3-win-it-on-the-long-touch",
+    "drill-u11-box-t2-4v2-plus-gk-three-seconds-in-the-goal-box",
+    "drill-u15-hp-act-5v5-plus-gk-jump-on-the-sideways-pass",
+    "drill-u17-mb-prac-10v10-plus-2gk-fill-the-gap-in-the-back-line",
+    "drill-u15-hp-fg-11v11-press-the-throw-in",
+    "drill-u9-fun-p4-6v6-plus-2gk-answer-the-goal",
+    "drill-u11-ca-p3-6v6-plus-2gk-overtake-the-ball",
+    "drill-u11-fun-p4-6v6-plus-2gk-the-secret-mission",
+    "drill-u14-ca-main-9v9-plus-2gk-break-through-the-middle-lane",
+    "drill-u15-cp-act-5v5-plus-gk-catch-the-first-receiver",
+    "drill-u17-rst-prac-10v10-plus-2gk-win-the-clearance-and-attack-again",
+    "drill-u17-ca-fg-11v11-three-runners-in-the-area"
   ],
   "shownOnlyMeta": {
     "source": "/workspace/soccer-trainer/docs/hebrew-clear-b1d-review.md#רשימת-סטטוס-לגרסה-v2.6",
@@ -1395,6 +1422,15 @@
       "date": "2026-12-24",
       "release": "v2.36",
       "gate": "lint:counts"
+    },
+    {
+      "id": "drill-u14-bu-prac-10v10-plus-2gk-drop-between-the-centre-backs",
+      "replacedBy": null,
+      "onHidden": "hide",
+      "reason": "v2.37: hidden, not rewritten. B21 r1 drill (practice, 10v10+2GK, U14 build-up). With B21 merged, the U13 20+2 in-possession plan (seed 42) puts this drill in a whole phase; after fewer-players 20+2 to 12 its name stays 10v10+2GK, so tests/coach-v5.test.js M5 fails (expects 6 v 6).",
+      "date": "2026-12-24",
+      "release": "v2.37",
+      "gate": "npm test (coach-v5 M5)"
     }
   ],
   "hiddenTemplates": [
