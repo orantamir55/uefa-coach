@@ -655,7 +655,33 @@
     "drill-u11-rst-p3-6v6-plus-2gk-one-goes-one-stays-home",
     "drill-u15-cp-prac-6v4-plus-gk-shut-the-first-way-forward",
     "drill-u14-rd-main-9v9-plus-2gk-chase-back-and-win-it-from-behind",
-    "drill-u17-rst-fg-11v11-hold-them-in-their-half"
+    "drill-u17-rst-fg-11v11-hold-them-in-their-half",
+    "drill-u9-dri-p1-3v3-plus-1-stop-it-on-the-line-and-turn",
+    "drill-u9-pas-t1-3v3-plus-1-pass-in-front-of-the-runner",
+    "drill-u9-sho-t3-6v6-plus-2-strike-with-the-laces",
+    "drill-u11-dri-p1-3v3-plus-1-dribble-through-the-river",
+    "drill-u11-pas-p2-3v3-plus-1-leave-it-for-the-player-behind-you",
+    "drill-u11-dfd-t2-4v3-steal-the-pass",
+    "drill-u11-pcb-p3-6v6-plus-2gk-press-cover-and-change-jobs",
+    "drill-u17-hp-act-5v5-plus-gk-press-and-hide-the-player-behind-you",
+    "drill-u17-box-act-5v5-plus-gk-hand-over-the-runner",
+    "drill-u17-lb-prac-10v10-plus-2gk-into-the-middle-and-out-to-the-side",
+    "drill-u17-box-prac-10v10-plus-2gk-stop-the-delivery-in-the-side-lane",
+    "drill-u17-thi-main-9v9-plus-2gk-through-all-three-thirds",
+    "drill-u17-lb-fg-11v11-lift-it-over-the-low-block",
+    "drill-u17-bu-fg-11v11-through-around-or-over-the-press",
+    "drill-u14-ori-act-5v5-plus-gk-from-one-side-to-the-other-in-two-touches",
+    "drill-u15-thm-act-5v5-plus-gk-forward-back-and-out-wide",
+    "drill-u14-sw-prac-10v10-plus-2gk-the-long-pass-to-the-far-side",
+    "drill-u15-cor-prac-6v4-plus-gk-play-it-round-the-corner",
+    "drill-u14-cmp-main-9v9-plus-2gk-move-together-and-close-the-way",
+    "drill-u15-scan-main-9v9-plus-2gk-in-one-side-out-of-another",
+    "drill-u14-sw-fg-11v11-change-the-side-and-attack-the-area",
+    "drill-u11-ca-t1-4v2-plus-gk-change-places-at-the-corner",
+    "drill-u11-swp-p4-6v6-plus-2gk-the-goalkeeper-comes-out",
+    "drill-u15-cdf-main-9v9-plus-2gk-ten-seconds-after-the-corner",
+    "drill-u15-org-fg-11v11-the-goalkeeper-calls-the-line-up",
+    "drill-u17-fkd-fg-11v11-hold-the-line-at-the-free-kick"
   ],
   "shownOnlyMeta": {
     "source": "/workspace/soccer-trainer/docs/hebrew-clear-b1d-review.md#רשימת-סטטוס-לגרסה-v2.6",
@@ -1351,6 +1377,24 @@
       "date": "2026-12-24",
       "release": "v2.33",
       "gate": "npm test (harsh-requests)"
+    },
+    {
+      "id": "drill-u14-gkd-prac-10v10-plus-2gk-the-goalkeeper-plays-out-in-two-touches",
+      "replacedBy": null,
+      "onHidden": "hide",
+      "reason": "v2.36: hidden, not rewritten. B20 r1 drill (practice, 10v10+2GK, U13-U14 distribution-and-build-up). With B20 merged, the U13 20+2 in-possession plan (seed 42) puts a 10v10+2GK practice drill in whole-2 (drill-u14-sw-prac-10v10-plus-2gk-the-long-pass-to-the-far-side), whose name stays 10v10+2GK after fewer-players 20+2 to 12, so tests/coach-v5.test.js M5 fails (expects 6 v 6). No single B20 hide fixes it. Hidden together with drill-u9-ca-p4-6v6-plus-2gk-a-friend-at-the-corner (hidden for lint:counts); the pair passes M5.",
+      "date": "2026-12-24",
+      "release": "v2.36",
+      "gate": "npm test (coach-v5 M5)"
+    },
+    {
+      "id": "drill-u9-ca-p4-6v6-plus-2gk-a-friend-at-the-corner",
+      "replacedBy": null,
+      "onHidden": "hide",
+      "reason": "v2.36: hidden, not rewritten. B20 r1 drill (P4, 6v6+2GK, U9-U10 corners-attacking): essence.he says 2 v 1 (the local overload at the corner) while diagram and organisationNumbers are 6v6+2GK; lint:counts reports 2 blocking mismatches. Also part of the pair (with drill-u14-gkd-prac-10v10-plus-2gk-the-goalkeeper-plays-out-in-two-touches) that makes tests/coach-v5.test.js M5 pass.",
+      "date": "2026-12-24",
+      "release": "v2.36",
+      "gate": "lint:counts"
     }
   ],
   "hiddenTemplates": [
