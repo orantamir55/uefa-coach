@@ -96,9 +96,9 @@ describe('hidden drills (v2.5)', () => {
     assert.equal(aliases['u13-intermediate-11v11-building-up'], 'u13-intermediate-four-part-ip-buildup');
     assert.equal(aliases['u11-u12-intermediate-ptp-pressing'], 'u11-u12-intermediate-ptp-blocks-def-compactness');
   });
-  it('v2.32 shownOnly allowlist is 574 (547 + 27 of 28 new B16 r1; 1 B16 drill hidden); v2.6 overlays stay hidden', () => {
+  it('v2.33 shownOnly allowlist is 599 (574 + 28 new B17 r1; 3 B17 drills hidden); v2.6 overlays stay hidden', () => {
     const allow = hiddenDoc.shownOnly || [];
-    assert.equal(allow.length, 574);
+    assert.equal(allow.length, 599);
     assert.ok(allow.includes('drill-u11-fc-t1-4v3-beat-and-pass') && !hidden.some((h) => h.id === 'drill-u11-fc-t1-4v3-beat-and-pass'));
     assert.equal(hidden.filter((h) => h.release === 'v2.8').length, 0);
     assert.equal((hiddenDoc.shownOnlyMeta?.fullyPassed || []).length, 3);
@@ -113,7 +113,7 @@ describe('hidden drills (v2.5)', () => {
       assert.ok(allow.includes(id), id);
       assert.ok(ids.has(id), id);
     }
-    assert.equal(shownIds.length, 574);
+    assert.equal(shownIds.length, 599);
     const v213StillShown = ['drill-u17-tda-prac-6v5-break', 'drill-u15-tad-main-8v7-rest-defence'];
     for (const id of v213StillShown) {
       assert.ok(!hidden.some((h) => h.id === id), id);
@@ -163,7 +163,7 @@ describe('hidden drills (v2.5)', () => {
     assert.ok(!hidden.some((h) => h.id === v222Unhidden));
     assert.ok(allow.includes(v222Unhidden) && ids.has(v222Unhidden));
     assert.equal(hidden.filter((h) => h.release === 'v2.21').length, 0);
-    assert.equal(hidden.length, 65);
+    assert.equal(hidden.length, 68);
 
 
   });

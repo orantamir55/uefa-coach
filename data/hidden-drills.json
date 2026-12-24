@@ -574,7 +574,32 @@
     "drill-u14-dfd-fg-11v11-do-not-let-him-turn",
     "drill-u15-box-prac-6v4-plus-gk-first-to-the-delivery",
     "drill-u17-lb-prac-10v10-plus-2gk-no-shot-against-the-block",
-    "drill-u17-cmp-fg-11v11-screen-the-space-in-front-of-the-area"
+    "drill-u17-cmp-fg-11v11-screen-the-space-in-front-of-the-area",
+    "drill-u9-pidi-t1-3v3-plus-1-restart-over-the-middle-line",
+    "drill-u9-pidi-p4-6v6-plus-2gk-pass-in-and-get-it-back",
+    "drill-u11-thr-t3-6v6-plus-2-throw-near-score-far",
+    "drill-u15-fka-main-9v9-plus-2gk-wide-free-kicks-instead-of-throw-ins",
+    "drill-u17-cdf-fg-11v11-two-corners-in-a-row",
+    "drill-u9-ron-p1-5v2-move-the-ball-to-the-other-half",
+    "drill-u9-sw-t2-4v3-close-one-gate-open-the-other",
+    "drill-u11-pbl-p4-6v6-plus-2gk-leave-by-the-front-line",
+    "drill-u14-ron-act-4v4-plus-2-plus-gk-from-one-side-to-the-other",
+    "drill-u15-pbl-prac-6v4-plus-gk-one-drops-one-runs",
+    "drill-u17-sw-main-9v9-plus-2gk-switch-to-the-one-against-one",
+    "drill-u9-ovl-p2-3v3-plus-1-use-the-free-winger",
+    "drill-u9-wide-t3-6v6-plus-2-score-left-then-right",
+    "drill-u11-cmb-p1-3v3-plus-1-pass-round-the-cone",
+    "drill-u11-wide-t2-4v2-plus-gk-overlap-in-the-lane",
+    "drill-u14-wide-main-9v9-plus-2gk-reach-the-deep-corner-box",
+    "drill-u14-cmb-fg-11v11-give-and-go-into-the-area",
+    "drill-u17-ca-act-5v5-plus-gk-win-it-and-drive",
+    "drill-u9-gkd-p3-6v6-plus-2gk-back-to-the-keeper-and-out",
+    "drill-u11-lb-t1-3v3-plus-1-slide-in-front-of-three-gates",
+    "drill-u11-hp-p3-6v6-plus-2gk-jump-on-the-first-pass",
+    "drill-u15-hp-act-5v5-plus-gk-push-them-back",
+    "drill-u15-rd-main-9v9-plus-2gk-keep-the-counter-out-of-the-middle",
+    "drill-u17-crs-prac-10v10-plus-2gk-keeper-call-and-claim",
+    "drill-u17-lb-fg-11v11-protect-the-lead"
   ],
   "shownOnlyMeta": {
     "source": "/workspace/soccer-trainer/docs/hebrew-clear-b1d-review.md#רשימת-סטטוס-לגרסה-v2.6",
@@ -1243,6 +1268,33 @@
       "date": "2026-12-24",
       "release": "v2.32",
       "gate": "npm test (v222-technique-p1-topic-tie)"
+    },
+    {
+      "id": "drill-u11-ca-p2-3v3-plus-1-late-run-to-the-low-corner",
+      "replacedBy": null,
+      "onHidden": "hide",
+      "reason": "v2.33: hidden, not rewritten. B17 r1 drill flow.he says «התוקפים מחכים מאחורי קו ההתחלה»; generated U11-U12 corners-attacking plans fail R3-WAIT (waiting wording) in schema v2 sweep and unseen bank.",
+      "date": "2026-12-24",
+      "release": "v2.33",
+      "gate": "npm test (v2-schema-sweep, unseen-requests)"
+    },
+    {
+      "id": "drill-u14-cdf-prac-10v10-plus-2gk-win-the-short-corner",
+      "replacedBy": null,
+      "onHidden": "hide",
+      "reason": "v2.33: hidden, not rewritten. B17 r1 drill rules say «2 שחקני הריבוע של קבוצה ב מחכים מחוץ לריבוע עד שהקרן מבוצעת»; generated U13+ corners-defending practice blocks fail R3-WAIT (waiting wording) in schema v2 sweep and unseen bank.",
+      "date": "2026-12-24",
+      "release": "v2.33",
+      "gate": "npm test (v2-schema-sweep, unseen-requests)"
+    },
+    {
+      "id": "drill-u15-pbl-fg-11v11-play-through-the-centre-circle",
+      "replacedBy": null,
+      "onHidden": "hide",
+      "reason": "v2.33: hidden, not rewritten. Triggered harsh-requests topic-c21 silent-fallback on play-between-the-lines U16",
+      "date": "2026-12-24",
+      "release": "v2.33",
+      "gate": "npm test (harsh-requests)"
     }
   ],
   "hiddenTemplates": [
