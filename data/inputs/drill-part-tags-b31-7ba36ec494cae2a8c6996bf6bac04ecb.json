@@ -1,0 +1,2304 @@
+{
+ "_meta": {
+  "batch": "b31-en",
+  "batchMd5": "f9915a5796d7feb9fdb28a84b0555627",
+  "drills": 28,
+  "tagger": "part-tools/tag_drills.py (same tagger, record format and part vocabulary as soccer-trainer-v2/data/drill-part-tags.json v2.18)",
+  "vocabulary": {
+   "PTP": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+   ],
+   "11v11": [
+    "activation",
+    "practice",
+    "mainTraining",
+    "finalGame"
+   ]
+  },
+  "note": "Records to append to data/drill-part-tags.json drills[]. Each drill fits its declared part (declaredSlotRole); fitsPTP / fits11v11 list every part the drill meets by Oran criteria."
+ },
+ "drills": [
+  {
+   "id": "drill-u11-sht-p1-5v2-shoot-through-the-gate-after-a-pass",
+   "drillType": "warmUp",
+   "ageBands": [
+    "U11-U12"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "P1",
+   "isFull11v11": false,
+   "isPhaseOfPlay": false,
+   "minPlayers": 10,
+   "maxPlayers": 18,
+   "areaM": {
+    "length": 22,
+    "width": 18
+   },
+   "ageScope": {
+    "ptpEligible": true,
+    "elevenEligible": false,
+    "mixedU11U12": false,
+    "carriesU12": true
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": false,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 5,
+     "defense": 2,
+     "neutrals": 0,
+     "gk": 0,
+     "total": 7,
+     "shape": "5v2"
+    },
+    "goalsInfo": {
+     "goals": 0,
+     "miniGoals": 0,
+     "directional": false
+    },
+    "workRest": {
+     "reps": 4,
+     "workSec": 120,
+     "restSec": 40
+    },
+    "intensity": null
+   },
+   "fitsPTP": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+   ],
+   "fits11v11": [],
+   "failReasons": {
+    "mainTraining": [
+     "M2-NO-GAME-TARGET",
+     "AGE-NOT-11V11"
+    ],
+    "finalGame": [
+     "F1-NOT-FULL-11V11",
+     "F3-NO-SUCCESS-CRITERIA",
+     "AGE-NOT-11V11"
+    ],
+    "activation": [
+     "AGE-NOT-11V11"
+    ],
+    "practice": [
+     "AGE-NOT-11V11"
+    ]
+   }
+  },
+  {
+   "id": "drill-u9-sht-p3-6v6-plus-2gk-strike-early-from-the-pass",
+   "drillType": "smallSidedGame",
+   "ageBands": [
+    "U9-U10"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "P3",
+   "isFull11v11": false,
+   "isPhaseOfPlay": false,
+   "minPlayers": 12,
+   "maxPlayers": 18,
+   "areaM": {
+    "length": 40,
+    "width": 28
+   },
+   "ageScope": {
+    "ptpEligible": true,
+    "elevenEligible": false,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 6,
+     "defense": 6,
+     "neutrals": 0,
+     "gk": 2,
+     "total": 14,
+     "shape": "6v6+2GK"
+    },
+    "goalsInfo": {
+     "goals": 2,
+     "miniGoals": 0,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 7,
+     "workSec": 120,
+     "restSec": 30
+    },
+    "intensity": null
+   },
+   "fitsPTP": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+   ],
+   "fits11v11": [],
+   "failReasons": {
+    "finalGame": [
+     "F1-NOT-FULL-11V11",
+     "AGE-NOT-11V11"
+    ],
+    "activation": [
+     "AGE-NOT-11V11"
+    ],
+    "practice": [
+     "AGE-NOT-11V11"
+    ],
+    "mainTraining": [
+     "AGE-NOT-11V11"
+    ]
+   }
+  },
+  {
+   "id": "drill-u9-drb-t2-4v3-dribble-past-the-defender-and-drive-forward",
+   "drillType": "technique",
+   "ageBands": [
+    "U9-U10"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "T2",
+   "isFull11v11": false,
+   "isPhaseOfPlay": false,
+   "minPlayers": 10,
+   "maxPlayers": 18,
+   "areaM": {
+    "length": 26,
+    "width": 18
+   },
+   "ageScope": {
+    "ptpEligible": true,
+    "elevenEligible": false,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": false,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 4,
+     "defense": 3,
+     "neutrals": 0,
+     "gk": 0,
+     "total": 7,
+     "shape": "4v3"
+    },
+    "goalsInfo": {
+     "goals": 0,
+     "miniGoals": 0,
+     "directional": false
+    },
+    "workRest": {
+     "reps": 4,
+     "workSec": 180,
+     "restSec": 60
+    },
+    "intensity": null
+   },
+   "fitsPTP": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+   ],
+   "fits11v11": [],
+   "failReasons": {
+    "mainTraining": [
+     "M2-NO-GAME-TARGET",
+     "AGE-NOT-11V11"
+    ],
+    "finalGame": [
+     "F1-NOT-FULL-11V11",
+     "F3-NO-SUCCESS-CRITERIA",
+     "AGE-NOT-11V11"
+    ],
+    "activation": [
+     "AGE-NOT-11V11"
+    ],
+    "practice": [
+     "AGE-NOT-11V11"
+    ]
+   }
+  },
+  {
+   "id": "drill-u9-par-p4-6v6-plus-2gk-receive-the-pass-and-play-forward",
+   "drillType": "smallSidedGame",
+   "ageBands": [
+    "U9-U10"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "P4",
+   "isFull11v11": false,
+   "isPhaseOfPlay": false,
+   "minPlayers": 12,
+   "maxPlayers": 18,
+   "areaM": {
+    "length": 40,
+    "width": 28
+   },
+   "ageScope": {
+    "ptpEligible": true,
+    "elevenEligible": false,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 6,
+     "defense": 6,
+     "neutrals": 0,
+     "gk": 2,
+     "total": 14,
+     "shape": "6v6+2GK"
+    },
+    "goalsInfo": {
+     "goals": 2,
+     "miniGoals": 0,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 7,
+     "workSec": 120,
+     "restSec": 30
+    },
+    "intensity": null
+   },
+   "fitsPTP": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+   ],
+   "fits11v11": [],
+   "failReasons": {
+    "finalGame": [
+     "F1-NOT-FULL-11V11",
+     "AGE-NOT-11V11"
+    ],
+    "activation": [
+     "AGE-NOT-11V11"
+    ],
+    "practice": [
+     "AGE-NOT-11V11"
+    ],
+    "mainTraining": [
+     "AGE-NOT-11V11"
+    ]
+   }
+  },
+  {
+   "id": "drill-u15-par-act-5v5-plus-gk-pass-firmly-and-receive-on-the-move",
+   "drillType": "phaseOfPlay",
+   "ageBands": [
+    "U13",
+    "U14",
+    "U15-U16",
+    "U17-U19"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "activation",
+   "isFull11v11": false,
+   "isPhaseOfPlay": true,
+   "minPlayers": 14,
+   "maxPlayers": 26,
+   "areaM": {
+    "length": 36,
+    "width": 44
+   },
+   "ageScope": {
+    "ptpEligible": false,
+    "elevenEligible": true,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 5,
+     "defense": 5,
+     "neutrals": 0,
+     "gk": 1,
+     "total": 11,
+     "shape": "5v5+GK"
+    },
+    "goalsInfo": {
+     "goals": 2,
+     "miniGoals": 4,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 3,
+     "workSec": 180,
+     "restSec": 45
+    },
+    "intensity": null
+   },
+   "fitsPTP": [],
+   "fits11v11": [
+    "activation",
+    "practice",
+    "mainTraining"
+   ],
+   "failReasons": {
+    "finalGame": [
+     "F1-NOT-FULL-11V11"
+    ],
+    "P1": [
+     "AGE-NOT-PTP"
+    ],
+    "P2": [
+     "AGE-NOT-PTP"
+    ],
+    "T1": [
+     "AGE-NOT-PTP"
+    ],
+    "T2": [
+     "AGE-NOT-PTP"
+    ],
+    "T3": [
+     "AGE-NOT-PTP"
+    ],
+    "P3": [
+     "AGE-NOT-PTP"
+    ],
+    "P4": [
+     "AGE-NOT-PTP"
+    ]
+   }
+  },
+  {
+   "id": "drill-u15-par-fg-11v11-receive-and-pass-forward-before-the-pressure-arrives",
+   "drillType": "smallSidedGame",
+   "ageBands": [
+    "U13",
+    "U14",
+    "U15-U16",
+    "U17-U19"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "finalGame",
+   "isFull11v11": true,
+   "isPhaseOfPlay": false,
+   "minPlayers": 22,
+   "maxPlayers": 22,
+   "areaM": {
+    "length": 105,
+    "width": 68
+   },
+   "ageScope": {
+    "ptpEligible": false,
+    "elevenEligible": true,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": true,
+    "fullPitch": true,
+    "numbers": {
+     "attack": 10,
+     "defense": 10,
+     "neutrals": 0,
+     "gk": 2,
+     "total": 22,
+     "shape": "10v10+2GK"
+    },
+    "goalsInfo": {
+     "goals": 2,
+     "miniGoals": 0,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 2,
+     "workSec": 900,
+     "restSec": 180
+    },
+    "intensity": null
+   },
+   "fitsPTP": [],
+   "fits11v11": [
+    "activation",
+    "practice",
+    "mainTraining",
+    "finalGame"
+   ],
+   "failReasons": {
+    "P1": [
+     "AGE-NOT-PTP"
+    ],
+    "P2": [
+     "AGE-NOT-PTP"
+    ],
+    "T1": [
+     "AGE-NOT-PTP"
+    ],
+    "T2": [
+     "AGE-NOT-PTP"
+    ],
+    "T3": [
+     "AGE-NOT-PTP"
+    ],
+    "P3": [
+     "AGE-NOT-PTP"
+    ],
+    "P4": [
+     "AGE-NOT-PTP"
+    ]
+   }
+  },
+  {
+   "id": "drill-u9-btg-p2-3v3-plus-1-receive-with-your-back-to-goal-and-lay-off",
+   "drillType": "smallSidedGame",
+   "ageBands": [
+    "U9-U10"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "P2",
+   "isFull11v11": false,
+   "isPhaseOfPlay": false,
+   "minPlayers": 10,
+   "maxPlayers": 18,
+   "areaM": {
+    "length": 26,
+    "width": 20
+   },
+   "ageScope": {
+    "ptpEligible": true,
+    "elevenEligible": false,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 3,
+     "defense": 3,
+     "neutrals": 1,
+     "gk": 0,
+     "total": 7,
+     "shape": "3v3+1N"
+    },
+    "goalsInfo": {
+     "goals": 0,
+     "miniGoals": 4,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 4,
+     "workSec": 180,
+     "restSec": 60
+    },
+    "intensity": null
+   },
+   "fitsPTP": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+   ],
+   "fits11v11": [],
+   "failReasons": {
+    "finalGame": [
+     "F1-NOT-FULL-11V11",
+     "AGE-NOT-11V11"
+    ],
+    "activation": [
+     "AGE-NOT-11V11"
+    ],
+    "practice": [
+     "AGE-NOT-11V11"
+    ],
+    "mainTraining": [
+     "AGE-NOT-11V11"
+    ]
+   }
+  },
+  {
+   "id": "drill-u9-btg-t2-4v3-hold-the-ball-with-your-back-to-goal-and-turn",
+   "drillType": "technique",
+   "ageBands": [
+    "U9-U10"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "T2",
+   "isFull11v11": false,
+   "isPhaseOfPlay": false,
+   "minPlayers": 10,
+   "maxPlayers": 18,
+   "areaM": {
+    "length": 26,
+    "width": 18
+   },
+   "ageScope": {
+    "ptpEligible": true,
+    "elevenEligible": false,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": false,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 4,
+     "defense": 3,
+     "neutrals": 0,
+     "gk": 0,
+     "total": 7,
+     "shape": "4v3"
+    },
+    "goalsInfo": {
+     "goals": 0,
+     "miniGoals": 0,
+     "directional": false
+    },
+    "workRest": {
+     "reps": 4,
+     "workSec": 180,
+     "restSec": 60
+    },
+    "intensity": null
+   },
+   "fitsPTP": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+   ],
+   "fits11v11": [],
+   "failReasons": {
+    "mainTraining": [
+     "M2-NO-GAME-TARGET",
+     "AGE-NOT-11V11"
+    ],
+    "finalGame": [
+     "F1-NOT-FULL-11V11",
+     "F3-NO-SUCCESS-CRITERIA",
+     "AGE-NOT-11V11"
+    ],
+    "activation": [
+     "AGE-NOT-11V11"
+    ],
+    "practice": [
+     "AGE-NOT-11V11"
+    ]
+   }
+  },
+  {
+   "id": "drill-u9-btg-t3-6v6-plus-2-lay-off-from-the-target-to-a-runner",
+   "drillType": "smallSidedGame",
+   "ageBands": [
+    "U9-U10"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "T3",
+   "isFull11v11": false,
+   "isPhaseOfPlay": false,
+   "minPlayers": 12,
+   "maxPlayers": 18,
+   "areaM": {
+    "length": 36,
+    "width": 24
+   },
+   "ageScope": {
+    "ptpEligible": true,
+    "elevenEligible": false,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 6,
+     "defense": 6,
+     "neutrals": 2,
+     "gk": 0,
+     "total": 14,
+     "shape": "6v6+2N"
+    },
+    "goalsInfo": {
+     "goals": 0,
+     "miniGoals": 4,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 3,
+     "workSec": 300,
+     "restSec": 90
+    },
+    "intensity": null
+   },
+   "fitsPTP": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+   ],
+   "fits11v11": [],
+   "failReasons": {
+    "finalGame": [
+     "F1-NOT-FULL-11V11",
+     "AGE-NOT-11V11"
+    ],
+    "activation": [
+     "AGE-NOT-11V11"
+    ],
+    "practice": [
+     "AGE-NOT-11V11"
+    ],
+    "mainTraining": [
+     "AGE-NOT-11V11"
+    ]
+   }
+  },
+  {
+   "id": "drill-u9-btg-p3-6v6-plus-2gk-set-the-ball-back-and-spin-forward",
+   "drillType": "smallSidedGame",
+   "ageBands": [
+    "U9-U10"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "P3",
+   "isFull11v11": false,
+   "isPhaseOfPlay": false,
+   "minPlayers": 12,
+   "maxPlayers": 18,
+   "areaM": {
+    "length": 40,
+    "width": 28
+   },
+   "ageScope": {
+    "ptpEligible": true,
+    "elevenEligible": false,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 6,
+     "defense": 6,
+     "neutrals": 0,
+     "gk": 2,
+     "total": 14,
+     "shape": "6v6+2GK"
+    },
+    "goalsInfo": {
+     "goals": 2,
+     "miniGoals": 0,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 7,
+     "workSec": 120,
+     "restSec": 30
+    },
+    "intensity": null
+   },
+   "fitsPTP": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+   ],
+   "fits11v11": [],
+   "failReasons": {
+    "finalGame": [
+     "F1-NOT-FULL-11V11",
+     "AGE-NOT-11V11"
+    ],
+    "activation": [
+     "AGE-NOT-11V11"
+    ],
+    "practice": [
+     "AGE-NOT-11V11"
+    ],
+    "mainTraining": [
+     "AGE-NOT-11V11"
+    ]
+   }
+  },
+  {
+   "id": "drill-u9-btg-p4-6v6-plus-2gk-turn-out-from-the-back-to-goal-receive",
+   "drillType": "smallSidedGame",
+   "ageBands": [
+    "U9-U10"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "P4",
+   "isFull11v11": false,
+   "isPhaseOfPlay": false,
+   "minPlayers": 12,
+   "maxPlayers": 18,
+   "areaM": {
+    "length": 40,
+    "width": 28
+   },
+   "ageScope": {
+    "ptpEligible": true,
+    "elevenEligible": false,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 6,
+     "defense": 6,
+     "neutrals": 0,
+     "gk": 2,
+     "total": 14,
+     "shape": "6v6+2GK"
+    },
+    "goalsInfo": {
+     "goals": 2,
+     "miniGoals": 0,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 7,
+     "workSec": 120,
+     "restSec": 30
+    },
+    "intensity": null
+   },
+   "fitsPTP": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+   ],
+   "fits11v11": [],
+   "failReasons": {
+    "finalGame": [
+     "F1-NOT-FULL-11V11",
+     "AGE-NOT-11V11"
+    ],
+    "activation": [
+     "AGE-NOT-11V11"
+    ],
+    "practice": [
+     "AGE-NOT-11V11"
+    ],
+    "mainTraining": [
+     "AGE-NOT-11V11"
+    ]
+   }
+  },
+  {
+   "id": "drill-u9-blm-p2-3v3-plus-1-use-close-control-to-escape-the-first-defender",
+   "drillType": "smallSidedGame",
+   "ageBands": [
+    "U9-U10"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "P2",
+   "isFull11v11": false,
+   "isPhaseOfPlay": false,
+   "minPlayers": 10,
+   "maxPlayers": 18,
+   "areaM": {
+    "length": 24,
+    "width": 18
+   },
+   "ageScope": {
+    "ptpEligible": true,
+    "elevenEligible": false,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 3,
+     "defense": 3,
+     "neutrals": 1,
+     "gk": 0,
+     "total": 7,
+     "shape": "3v3+1N"
+    },
+    "goalsInfo": {
+     "goals": 0,
+     "miniGoals": 4,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 4,
+     "workSec": 180,
+     "restSec": 60
+    },
+    "intensity": null
+   },
+   "fitsPTP": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+   ],
+   "fits11v11": [],
+   "failReasons": {
+    "finalGame": [
+     "F1-NOT-FULL-11V11",
+     "AGE-NOT-11V11"
+    ],
+    "activation": [
+     "AGE-NOT-11V11"
+    ],
+    "practice": [
+     "AGE-NOT-11V11"
+    ],
+    "mainTraining": [
+     "AGE-NOT-11V11"
+    ]
+   }
+  },
+  {
+   "id": "drill-u9-blm-t1-4v3-change-feet-and-keep-the-ball-under-pressure",
+   "drillType": "technique",
+   "ageBands": [
+    "U9-U10"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "T1",
+   "isFull11v11": false,
+   "isPhaseOfPlay": false,
+   "minPlayers": 10,
+   "maxPlayers": 18,
+   "areaM": {
+    "length": 22,
+    "width": 16
+   },
+   "ageScope": {
+    "ptpEligible": true,
+    "elevenEligible": false,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": false,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 4,
+     "defense": 3,
+     "neutrals": 0,
+     "gk": 0,
+     "total": 7,
+     "shape": "4v3"
+    },
+    "goalsInfo": {
+     "goals": 0,
+     "miniGoals": 0,
+     "directional": false
+    },
+    "workRest": {
+     "reps": 4,
+     "workSec": 150,
+     "restSec": 45
+    },
+    "intensity": null
+   },
+   "fitsPTP": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+   ],
+   "fits11v11": [],
+   "failReasons": {
+    "mainTraining": [
+     "M2-NO-GAME-TARGET",
+     "AGE-NOT-11V11"
+    ],
+    "finalGame": [
+     "F1-NOT-FULL-11V11",
+     "F3-NO-SUCCESS-CRITERIA",
+     "AGE-NOT-11V11"
+    ],
+    "activation": [
+     "AGE-NOT-11V11"
+    ],
+    "practice": [
+     "AGE-NOT-11V11"
+    ]
+   }
+  },
+  {
+   "id": "drill-u9-blm-t2-4v3-carry-the-ball-with-small-touches-past-pressure",
+   "drillType": "technique",
+   "ageBands": [
+    "U9-U10"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "T2",
+   "isFull11v11": false,
+   "isPhaseOfPlay": false,
+   "minPlayers": 10,
+   "maxPlayers": 18,
+   "areaM": {
+    "length": 26,
+    "width": 18
+   },
+   "ageScope": {
+    "ptpEligible": true,
+    "elevenEligible": false,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": false,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 4,
+     "defense": 3,
+     "neutrals": 0,
+     "gk": 0,
+     "total": 7,
+     "shape": "4v3"
+    },
+    "goalsInfo": {
+     "goals": 0,
+     "miniGoals": 0,
+     "directional": false
+    },
+    "workRest": {
+     "reps": 4,
+     "workSec": 180,
+     "restSec": 60
+    },
+    "intensity": null
+   },
+   "fitsPTP": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+   ],
+   "fits11v11": [],
+   "failReasons": {
+    "mainTraining": [
+     "M2-NO-GAME-TARGET",
+     "AGE-NOT-11V11"
+    ],
+    "finalGame": [
+     "F1-NOT-FULL-11V11",
+     "F3-NO-SUCCESS-CRITERIA",
+     "AGE-NOT-11V11"
+    ],
+    "activation": [
+     "AGE-NOT-11V11"
+    ],
+    "practice": [
+     "AGE-NOT-11V11"
+    ]
+   }
+  },
+  {
+   "id": "drill-u9-blm-t3-6v6-plus-2-keep-close-control-and-play-out-of-pressure",
+   "drillType": "smallSidedGame",
+   "ageBands": [
+    "U9-U10"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "T3",
+   "isFull11v11": false,
+   "isPhaseOfPlay": false,
+   "minPlayers": 12,
+   "maxPlayers": 18,
+   "areaM": {
+    "length": 36,
+    "width": 24
+   },
+   "ageScope": {
+    "ptpEligible": true,
+    "elevenEligible": false,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 6,
+     "defense": 6,
+     "neutrals": 2,
+     "gk": 0,
+     "total": 14,
+     "shape": "6v6+2N"
+    },
+    "goalsInfo": {
+     "goals": 0,
+     "miniGoals": 4,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 3,
+     "workSec": 300,
+     "restSec": 90
+    },
+    "intensity": null
+   },
+   "fitsPTP": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+   ],
+   "fits11v11": [],
+   "failReasons": {
+    "finalGame": [
+     "F1-NOT-FULL-11V11",
+     "AGE-NOT-11V11"
+    ],
+    "activation": [
+     "AGE-NOT-11V11"
+    ],
+    "practice": [
+     "AGE-NOT-11V11"
+    ],
+    "mainTraining": [
+     "AGE-NOT-11V11"
+    ]
+   }
+  },
+  {
+   "id": "drill-u9-blm-p3-6v6-plus-2gk-master-the-ball-and-drive-into-space",
+   "drillType": "smallSidedGame",
+   "ageBands": [
+    "U9-U10"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "P3",
+   "isFull11v11": false,
+   "isPhaseOfPlay": false,
+   "minPlayers": 12,
+   "maxPlayers": 18,
+   "areaM": {
+    "length": 40,
+    "width": 28
+   },
+   "ageScope": {
+    "ptpEligible": true,
+    "elevenEligible": false,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 6,
+     "defense": 6,
+     "neutrals": 0,
+     "gk": 2,
+     "total": 14,
+     "shape": "6v6+2GK"
+    },
+    "goalsInfo": {
+     "goals": 2,
+     "miniGoals": 0,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 7,
+     "workSec": 120,
+     "restSec": 30
+    },
+    "intensity": null
+   },
+   "fitsPTP": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+   ],
+   "fits11v11": [],
+   "failReasons": {
+    "finalGame": [
+     "F1-NOT-FULL-11V11",
+     "AGE-NOT-11V11"
+    ],
+    "activation": [
+     "AGE-NOT-11V11"
+    ],
+    "practice": [
+     "AGE-NOT-11V11"
+    ],
+    "mainTraining": [
+     "AGE-NOT-11V11"
+    ]
+   }
+  },
+  {
+   "id": "drill-u9-blm-p4-6v6-plus-2gk-use-both-feet-to-keep-and-play-forward",
+   "drillType": "smallSidedGame",
+   "ageBands": [
+    "U9-U10"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "P4",
+   "isFull11v11": false,
+   "isPhaseOfPlay": false,
+   "minPlayers": 12,
+   "maxPlayers": 18,
+   "areaM": {
+    "length": 40,
+    "width": 28
+   },
+   "ageScope": {
+    "ptpEligible": true,
+    "elevenEligible": false,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 6,
+     "defense": 6,
+     "neutrals": 0,
+     "gk": 2,
+     "total": 14,
+     "shape": "6v6+2GK"
+    },
+    "goalsInfo": {
+     "goals": 2,
+     "miniGoals": 0,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 7,
+     "workSec": 120,
+     "restSec": 30
+    },
+    "intensity": null
+   },
+   "fitsPTP": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+   ],
+   "fits11v11": [],
+   "failReasons": {
+    "finalGame": [
+     "F1-NOT-FULL-11V11",
+     "AGE-NOT-11V11"
+    ],
+    "activation": [
+     "AGE-NOT-11V11"
+    ],
+    "practice": [
+     "AGE-NOT-11V11"
+    ],
+    "mainTraining": [
+     "AGE-NOT-11V11"
+    ]
+   }
+  },
+  {
+   "id": "drill-u15-blm-act-5v5-plus-gk-close-control-to-beat-the-first-press",
+   "drillType": "phaseOfPlay",
+   "ageBands": [
+    "U13",
+    "U14",
+    "U15-U16",
+    "U17-U19"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "activation",
+   "isFull11v11": false,
+   "isPhaseOfPlay": true,
+   "minPlayers": 14,
+   "maxPlayers": 26,
+   "areaM": {
+    "length": 36,
+    "width": 44
+   },
+   "ageScope": {
+    "ptpEligible": false,
+    "elevenEligible": true,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 5,
+     "defense": 5,
+     "neutrals": 0,
+     "gk": 1,
+     "total": 11,
+     "shape": "5v5+GK"
+    },
+    "goalsInfo": {
+     "goals": 2,
+     "miniGoals": 4,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 3,
+     "workSec": 180,
+     "restSec": 45
+    },
+    "intensity": null
+   },
+   "fitsPTP": [],
+   "fits11v11": [
+    "activation",
+    "practice",
+    "mainTraining"
+   ],
+   "failReasons": {
+    "finalGame": [
+     "F1-NOT-FULL-11V11"
+    ],
+    "P1": [
+     "AGE-NOT-PTP"
+    ],
+    "P2": [
+     "AGE-NOT-PTP"
+    ],
+    "T1": [
+     "AGE-NOT-PTP"
+    ],
+    "T2": [
+     "AGE-NOT-PTP"
+    ],
+    "T3": [
+     "AGE-NOT-PTP"
+    ],
+    "P3": [
+     "AGE-NOT-PTP"
+    ],
+    "P4": [
+     "AGE-NOT-PTP"
+    ]
+   }
+  },
+  {
+   "id": "drill-u15-blm-prac-6v4-plus-gk-master-the-first-touch-and-play-forward",
+   "drillType": "phaseOfPlay",
+   "ageBands": [
+    "U13",
+    "U14",
+    "U15-U16",
+    "U17-U19"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "practice",
+   "isFull11v11": false,
+   "isPhaseOfPlay": true,
+   "minPlayers": 14,
+   "maxPlayers": 26,
+   "areaM": {
+    "length": 40,
+    "width": 44
+   },
+   "ageScope": {
+    "ptpEligible": false,
+    "elevenEligible": true,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 6,
+     "defense": 4,
+     "neutrals": 0,
+     "gk": 1,
+     "total": 11,
+     "shape": "6v4+GK"
+    },
+    "goalsInfo": {
+     "goals": 2,
+     "miniGoals": 4,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 4,
+     "workSec": 240,
+     "restSec": 60
+    },
+    "intensity": null
+   },
+   "fitsPTP": [],
+   "fits11v11": [
+    "activation",
+    "practice",
+    "mainTraining"
+   ],
+   "failReasons": {
+    "finalGame": [
+     "F1-NOT-FULL-11V11"
+    ],
+    "P1": [
+     "AGE-NOT-PTP"
+    ],
+    "P2": [
+     "AGE-NOT-PTP"
+    ],
+    "T1": [
+     "AGE-NOT-PTP"
+    ],
+    "T2": [
+     "AGE-NOT-PTP"
+    ],
+    "T3": [
+     "AGE-NOT-PTP"
+    ],
+    "P3": [
+     "AGE-NOT-PTP"
+    ],
+    "P4": [
+     "AGE-NOT-PTP"
+    ]
+   }
+  },
+  {
+   "id": "drill-u15-blm-main-9v9-plus-2gk-keep-close-control-and-carry-through-pressure",
+   "drillType": "phaseOfPlay",
+   "ageBands": [
+    "U13",
+    "U14",
+    "U15-U16",
+    "U17-U19"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "mainTraining",
+   "isFull11v11": false,
+   "isPhaseOfPlay": true,
+   "minPlayers": 16,
+   "maxPlayers": 24,
+   "areaM": {
+    "length": 75,
+    "width": 50
+   },
+   "ageScope": {
+    "ptpEligible": false,
+    "elevenEligible": true,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 9,
+     "defense": 9,
+     "neutrals": 0,
+     "gk": 2,
+     "total": 20,
+     "shape": "9v9+2GK"
+    },
+    "goalsInfo": {
+     "goals": 2,
+     "miniGoals": 0,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 3,
+     "workSec": 480,
+     "restSec": 90
+    },
+    "intensity": null
+   },
+   "fitsPTP": [],
+   "fits11v11": [
+    "activation",
+    "practice",
+    "mainTraining"
+   ],
+   "failReasons": {
+    "finalGame": [
+     "F1-NOT-FULL-11V11"
+    ],
+    "P1": [
+     "AGE-NOT-PTP"
+    ],
+    "P2": [
+     "AGE-NOT-PTP"
+    ],
+    "T1": [
+     "AGE-NOT-PTP"
+    ],
+    "T2": [
+     "AGE-NOT-PTP"
+    ],
+    "T3": [
+     "AGE-NOT-PTP"
+    ],
+    "P3": [
+     "AGE-NOT-PTP"
+    ],
+    "P4": [
+     "AGE-NOT-PTP"
+    ]
+   }
+  },
+  {
+   "id": "drill-u15-blm-fg-11v11-use-close-control-to-play-out-of-pressure",
+   "drillType": "smallSidedGame",
+   "ageBands": [
+    "U13",
+    "U14",
+    "U15-U16",
+    "U17-U19"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "finalGame",
+   "isFull11v11": true,
+   "isPhaseOfPlay": false,
+   "minPlayers": 22,
+   "maxPlayers": 22,
+   "areaM": {
+    "length": 105,
+    "width": 68
+   },
+   "ageScope": {
+    "ptpEligible": false,
+    "elevenEligible": true,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": true,
+    "fullPitch": true,
+    "numbers": {
+     "attack": 10,
+     "defense": 10,
+     "neutrals": 0,
+     "gk": 2,
+     "total": 22,
+     "shape": "10v10+2GK"
+    },
+    "goalsInfo": {
+     "goals": 2,
+     "miniGoals": 0,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 2,
+     "workSec": 900,
+     "restSec": 180
+    },
+    "intensity": null
+   },
+   "fitsPTP": [],
+   "fits11v11": [
+    "activation",
+    "practice",
+    "mainTraining",
+    "finalGame"
+   ],
+   "failReasons": {
+    "P1": [
+     "AGE-NOT-PTP"
+    ],
+    "P2": [
+     "AGE-NOT-PTP"
+    ],
+    "T1": [
+     "AGE-NOT-PTP"
+    ],
+    "T2": [
+     "AGE-NOT-PTP"
+    ],
+    "T3": [
+     "AGE-NOT-PTP"
+    ],
+    "P3": [
+     "AGE-NOT-PTP"
+    ],
+    "P4": [
+     "AGE-NOT-PTP"
+    ]
+   }
+  },
+  {
+   "id": "drill-u17-crf-prac-6v4-plus-gk-shoot-from-outside-then-attack-the-cross-at-both-posts",
+   "drillType": "phaseOfPlay",
+   "ageBands": [
+    "U17-U19",
+    "senior"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "practice",
+   "isFull11v11": false,
+   "isPhaseOfPlay": true,
+   "minPlayers": 14,
+   "maxPlayers": 26,
+   "areaM": {
+    "length": 40,
+    "width": 44
+   },
+   "ageScope": {
+    "ptpEligible": false,
+    "elevenEligible": true,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 6,
+     "defense": 4,
+     "neutrals": 0,
+     "gk": 1,
+     "total": 11,
+     "shape": "6v4+GK"
+    },
+    "goalsInfo": {
+     "goals": 2,
+     "miniGoals": 4,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 4,
+     "workSec": 240,
+     "restSec": 60
+    },
+    "intensity": null
+   },
+   "fitsPTP": [],
+   "fits11v11": [
+    "activation",
+    "practice",
+    "mainTraining"
+   ],
+   "failReasons": {
+    "finalGame": [
+     "F1-NOT-FULL-11V11"
+    ],
+    "P1": [
+     "AGE-NOT-PTP"
+    ],
+    "P2": [
+     "AGE-NOT-PTP"
+    ],
+    "T1": [
+     "AGE-NOT-PTP"
+    ],
+    "T2": [
+     "AGE-NOT-PTP"
+    ],
+    "T3": [
+     "AGE-NOT-PTP"
+    ],
+    "P3": [
+     "AGE-NOT-PTP"
+    ],
+    "P4": [
+     "AGE-NOT-PTP"
+    ]
+   }
+  },
+  {
+   "id": "drill-u15-cmb-prac-4v4-plus-1-plus-2gk-play-forward-to-the-target-and-join-the-lay-off",
+   "drillType": "phaseOfPlay",
+   "ageBands": [
+    "U13",
+    "U14",
+    "U15-U16",
+    "U17-U19"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "practice",
+   "isFull11v11": false,
+   "isPhaseOfPlay": true,
+   "minPlayers": 14,
+   "maxPlayers": 26,
+   "areaM": {
+    "length": 32,
+    "width": 24
+   },
+   "ageScope": {
+    "ptpEligible": false,
+    "elevenEligible": true,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 4,
+     "defense": 4,
+     "neutrals": 1,
+     "gk": 2,
+     "total": 11,
+     "shape": "4v4+1N+2GK"
+    },
+    "goalsInfo": {
+     "goals": 0,
+     "miniGoals": 8,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 4,
+     "workSec": 240,
+     "restSec": 60
+    },
+    "intensity": null
+   },
+   "fitsPTP": [],
+   "fits11v11": [
+    "activation",
+    "practice",
+    "mainTraining"
+   ],
+   "failReasons": {
+    "finalGame": [
+     "F1-NOT-FULL-11V11"
+    ],
+    "P1": [
+     "AGE-NOT-PTP"
+    ],
+    "P2": [
+     "AGE-NOT-PTP"
+    ],
+    "T1": [
+     "AGE-NOT-PTP"
+    ],
+    "T2": [
+     "AGE-NOT-PTP"
+    ],
+    "T3": [
+     "AGE-NOT-PTP"
+    ],
+    "P3": [
+     "AGE-NOT-PTP"
+    ],
+    "P4": [
+     "AGE-NOT-PTP"
+    ]
+   }
+  },
+  {
+   "id": "drill-u11-blm-p1-5v2-keep-the-ball-close-and-change-direction",
+   "drillType": "warmUp",
+   "ageBands": [
+    "U11-U12"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "P1",
+   "isFull11v11": false,
+   "isPhaseOfPlay": false,
+   "minPlayers": 10,
+   "maxPlayers": 18,
+   "areaM": {
+    "length": 20,
+    "width": 20
+   },
+   "ageScope": {
+    "ptpEligible": true,
+    "elevenEligible": false,
+    "mixedU11U12": false,
+    "carriesU12": true
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": false,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 5,
+     "defense": 2,
+     "neutrals": 0,
+     "gk": 0,
+     "total": 7,
+     "shape": "5v2"
+    },
+    "goalsInfo": {
+     "goals": 0,
+     "miniGoals": 0,
+     "directional": false
+    },
+    "workRest": {
+     "reps": 4,
+     "workSec": 120,
+     "restSec": 40
+    },
+    "intensity": null
+   },
+   "fitsPTP": [
+    "P1",
+    "P2",
+    "T1",
+    "T2",
+    "T3",
+    "P3",
+    "P4"
+   ],
+   "fits11v11": [],
+   "failReasons": {
+    "mainTraining": [
+     "M2-NO-GAME-TARGET",
+     "AGE-NOT-11V11"
+    ],
+    "finalGame": [
+     "F1-NOT-FULL-11V11",
+     "F3-NO-SUCCESS-CRITERIA",
+     "AGE-NOT-11V11"
+    ],
+    "activation": [
+     "AGE-NOT-11V11"
+    ],
+    "practice": [
+     "AGE-NOT-11V11"
+    ]
+   }
+  },
+  {
+   "id": "drill-u15-par-main-9v9-plus-2gk-pass-and-receive-to-play-through-the-thirds",
+   "drillType": "phaseOfPlay",
+   "ageBands": [
+    "U13",
+    "U14",
+    "U15-U16",
+    "U17-U19"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "mainTraining",
+   "isFull11v11": false,
+   "isPhaseOfPlay": true,
+   "minPlayers": 16,
+   "maxPlayers": 24,
+   "areaM": {
+    "length": 75,
+    "width": 50
+   },
+   "ageScope": {
+    "ptpEligible": false,
+    "elevenEligible": true,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 9,
+     "defense": 9,
+     "neutrals": 0,
+     "gk": 2,
+     "total": 20,
+     "shape": "9v9+2GK"
+    },
+    "goalsInfo": {
+     "goals": 2,
+     "miniGoals": 0,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 3,
+     "workSec": 480,
+     "restSec": 90
+    },
+    "intensity": null
+   },
+   "fitsPTP": [],
+   "fits11v11": [
+    "activation",
+    "practice",
+    "mainTraining"
+   ],
+   "failReasons": {
+    "finalGame": [
+     "F1-NOT-FULL-11V11"
+    ],
+    "P1": [
+     "AGE-NOT-PTP"
+    ],
+    "P2": [
+     "AGE-NOT-PTP"
+    ],
+    "T1": [
+     "AGE-NOT-PTP"
+    ],
+    "T2": [
+     "AGE-NOT-PTP"
+    ],
+    "T3": [
+     "AGE-NOT-PTP"
+    ],
+    "P3": [
+     "AGE-NOT-PTP"
+    ],
+    "P4": [
+     "AGE-NOT-PTP"
+    ]
+   }
+  },
+  {
+   "id": "drill-u15-btg-main-9v9-plus-2gk-receive-with-your-back-to-goal-and-link-forward",
+   "drillType": "phaseOfPlay",
+   "ageBands": [
+    "U13",
+    "U14",
+    "U15-U16",
+    "U17-U19"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "mainTraining",
+   "isFull11v11": false,
+   "isPhaseOfPlay": true,
+   "minPlayers": 16,
+   "maxPlayers": 24,
+   "areaM": {
+    "length": 75,
+    "width": 50
+   },
+   "ageScope": {
+    "ptpEligible": false,
+    "elevenEligible": true,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": false,
+    "fullPitch": false,
+    "numbers": {
+     "attack": 9,
+     "defense": 9,
+     "neutrals": 0,
+     "gk": 2,
+     "total": 20,
+     "shape": "9v9+2GK"
+    },
+    "goalsInfo": {
+     "goals": 2,
+     "miniGoals": 0,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 3,
+     "workSec": 480,
+     "restSec": 90
+    },
+    "intensity": null
+   },
+   "fitsPTP": [],
+   "fits11v11": [
+    "activation",
+    "practice",
+    "mainTraining"
+   ],
+   "failReasons": {
+    "finalGame": [
+     "F1-NOT-FULL-11V11"
+    ],
+    "P1": [
+     "AGE-NOT-PTP"
+    ],
+    "P2": [
+     "AGE-NOT-PTP"
+    ],
+    "T1": [
+     "AGE-NOT-PTP"
+    ],
+    "T2": [
+     "AGE-NOT-PTP"
+    ],
+    "T3": [
+     "AGE-NOT-PTP"
+    ],
+    "P3": [
+     "AGE-NOT-PTP"
+    ],
+    "P4": [
+     "AGE-NOT-PTP"
+    ]
+   }
+  },
+  {
+   "id": "drill-u15-btg-fg-11v11-lay-off-from-a-back-to-goal-receive-and-play-forward",
+   "drillType": "smallSidedGame",
+   "ageBands": [
+    "U13",
+    "U14",
+    "U15-U16",
+    "U17-U19"
+   ],
+   "gameMoment": "inPossession",
+   "declaredSlotRole": "finalGame",
+   "isFull11v11": true,
+   "isPhaseOfPlay": false,
+   "minPlayers": 22,
+   "maxPlayers": 22,
+   "areaM": {
+    "length": 105,
+    "width": 68
+   },
+   "ageScope": {
+    "ptpEligible": false,
+    "elevenEligible": true,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": true,
+    "fullPitch": true,
+    "numbers": {
+     "attack": 10,
+     "defense": 10,
+     "neutrals": 0,
+     "gk": 2,
+     "total": 22,
+     "shape": "10v10+2GK"
+    },
+    "goalsInfo": {
+     "goals": 2,
+     "miniGoals": 0,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 2,
+     "workSec": 900,
+     "restSec": 180
+    },
+    "intensity": null
+   },
+   "fitsPTP": [],
+   "fits11v11": [
+    "activation",
+    "practice",
+    "mainTraining",
+    "finalGame"
+   ],
+   "failReasons": {
+    "P1": [
+     "AGE-NOT-PTP"
+    ],
+    "P2": [
+     "AGE-NOT-PTP"
+    ],
+    "T1": [
+     "AGE-NOT-PTP"
+    ],
+    "T2": [
+     "AGE-NOT-PTP"
+    ],
+    "T3": [
+     "AGE-NOT-PTP"
+    ],
+    "P3": [
+     "AGE-NOT-PTP"
+    ],
+    "P4": [
+     "AGE-NOT-PTP"
+    ]
+   }
+  },
+  {
+   "id": "drill-u14-crd-fg-11v11-stop-the-short-corner-and-win-the-second-ball",
+   "drillType": "smallSidedGame",
+   "ageBands": [
+    "U13",
+    "U14"
+   ],
+   "gameMoment": "setPieces",
+   "declaredSlotRole": "finalGame",
+   "isFull11v11": true,
+   "isPhaseOfPlay": false,
+   "minPlayers": 22,
+   "maxPlayers": 22,
+   "areaM": {
+    "length": 105,
+    "width": 68
+   },
+   "ageScope": {
+    "ptpEligible": false,
+    "elevenEligible": true,
+    "mixedU11U12": false,
+    "carriesU12": false
+   },
+   "features": {
+    "opposed": true,
+    "allActive": true,
+    "hasTarget": true,
+    "competitive": true,
+    "hasRules": true,
+    "link11": true,
+    "full11": true,
+    "fullPitch": true,
+    "numbers": {
+     "attack": 10,
+     "defense": 10,
+     "neutrals": 0,
+     "gk": 2,
+     "total": 22,
+     "shape": "10v10+2GK"
+    },
+    "goalsInfo": {
+     "goals": 2,
+     "miniGoals": 0,
+     "directional": true
+    },
+    "workRest": {
+     "reps": 2,
+     "workSec": 900,
+     "restSec": 180
+    },
+    "intensity": null
+   },
+   "fitsPTP": [],
+   "fits11v11": [
+    "activation",
+    "practice",
+    "mainTraining",
+    "finalGame"
+   ],
+   "failReasons": {
+    "P1": [
+     "AGE-NOT-PTP"
+    ],
+    "P2": [
+     "AGE-NOT-PTP"
+    ],
+    "T1": [
+     "AGE-NOT-PTP"
+    ],
+    "T2": [
+     "AGE-NOT-PTP"
+    ],
+    "T3": [
+     "AGE-NOT-PTP"
+    ],
+    "P3": [
+     "AGE-NOT-PTP"
+    ],
+    "P4": [
+     "AGE-NOT-PTP"
+    ]
+   }
+  }
+ ]
+}
